@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ADVAY_THEME_VERSION', '2.66.0' );
+define( 'ADVAY_THEME_VERSION', '2.67.0' );
 
 require get_template_directory() . '/inc/success-story-cpt.php';
 require get_template_directory() . '/inc/success-stories.php';

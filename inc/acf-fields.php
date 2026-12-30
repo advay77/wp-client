@@ -81,7 +81,16 @@ function advay_media_image( $key, $fallback ) {
  */
 function advay_media_url( $key, $fallback ) {
 	$url = advay_get_acf( $key, '', advay_acf_front_id() );
-	return ( is_string( $url ) && '' !== trim( $url ) ) ? trim( $url ) : $fallback;
+	$url = is_string( $url ) ? trim( $url ) : '';
+
+	/* A Google Drive share link opens a web page, not a video file, so a
+	   <video> tag can never play it. Use the theme video instead. */
+	$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+	if ( '' === $url || in_array( $host, array( 'drive.google.com', 'docs.google.com' ), true ) ) {
+		return $fallback;
+	}
+
+	return $url;
 }
 
 /**

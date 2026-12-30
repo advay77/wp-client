@@ -307,11 +307,12 @@ function advay_register_homepage_complete_acf_fields() {
 	$fields[] = array( 'key' => 'field_home_testi_docamax_video', 'label' => 'Video URL (MP4)', 'name' => 'home_testi_docamax_video', 'type' => 'url', 'instructions' => 'Upload the MP4 in Media, then paste its File URL. Empty = the video on the website now.' );
 	$fields[] = advay_acf_image_field( 'field_home_testi_docamax_poster', 'Video cover image (shows before it plays)', 'home_testi_docamax_poster' );
 
-	/* Testimonial video 2 (Ajayi Popcorn). Overrides the homepage video card
-	   only; leave empty to keep the text from the Success Stories menu. */
+	/* Testimonial video 2 (Mash Bonigala). Homepage video card only; leave empty
+	   to keep the theme defaults. Field names keep the old ajayi_popcorn prefix
+	   so text already saved on the site is not lost. */
 	$fields[] = array(
 		'key'   => 'field_home_testi_v2_tab',
-		'label' => 'Homepage ▸ Testimonial video 2 (Ajayi Popcorn)',
+		'label' => 'Homepage ▸ Testimonial video 2 (Mash Bonigala)',
 		'type'  => 'tab',
 	);
 	$fields[] = array(
@@ -319,12 +320,12 @@ function advay_register_homepage_complete_acf_fields() {
 		'label'   => '',
 		'name'    => '',
 		'type'    => 'message',
-		'message' => 'The SECOND homepage testimonial video (Ajayi Popcorn). Leave a box empty to keep the text set under the Success Stories menu.',
+		'message' => 'The SECOND homepage testimonial video (Mash Bonigala). Leave a box empty to keep the video, cover image and text built into the theme.',
 	);
 	$fields[] = advay_acf_text_field( 'field_home_testi_v2_chip', 'Label chip (top-left of the video)', 'home_testi_ajayi_popcorn_chip' );
 	$fields[] = advay_acf_text_field( 'field_home_testi_v2_quote', 'Quote (no need to type the “ ” marks)', 'home_testi_ajayi_popcorn_quote', 'textarea', 4 );
 	$fields[] = advay_acf_text_field( 'field_home_testi_v2_brand', 'Name / role under the quote', 'home_testi_ajayi_popcorn_brand' );
-	$fields[] = array( 'key' => 'field_home_testi_v2_video', 'label' => 'Video URL (MP4)', 'name' => 'home_testi_ajayi_popcorn_video', 'type' => 'url', 'instructions' => 'Empty = the video set on the Ajayi Popcorn success story.' );
+	$fields[] = array( 'key' => 'field_home_testi_v2_video', 'label' => 'Video URL (MP4)', 'name' => 'home_testi_ajayi_popcorn_video', 'type' => 'url', 'instructions' => 'Leave empty to use the Mash Bonigala video built into the theme. To use another video, upload the MP4 in Media and paste its File URL (Google Drive links do not play).' );
 	$fields[] = advay_acf_image_field( 'field_home_testi_v2_poster', 'Video cover image (shows before it plays)', 'home_testi_ajayi_popcorn_poster' );
 
 	/* Testimonial video 3 (Daka Vitamins). Same override behaviour. */

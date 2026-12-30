@@ -332,15 +332,28 @@ function advay_home_testimonial_clips() {
 	$clips  = array();
 	$videos = array(
 		'docamax'       => advay_asset_uri( 'video/testimonials.mp4' ),
-		'ajayi-popcorn' => advay_asset_uri( 'video/testimonials2.mp4' ),
+		'ajayi-popcorn' => advay_asset_uri( 'video/testimonial-mash-bonigala.mp4' ),
 		'daka-vitamins' => advay_asset_uri( 'video/testimonials3.mp4' ),
 	);
 	/* First-frame posters so the video area always shows an image on iOS,
 	   even when Low Power / Low Data mode blocks autoplay. */
 	$posters = array(
 		'docamax'       => advay_asset_uri( 'images/testimonial-poster-1.jpg' ),
-		'ajayi-popcorn' => advay_asset_uri( 'images/testimonial-poster-2.jpg' ),
+		'ajayi-popcorn' => advay_asset_uri( 'images/testimonial-poster-mash-bonigala.jpg' ),
 		'daka-vitamins' => advay_asset_uri( 'images/testimonial-poster-3.jpg' ),
+	);
+
+	/* The second card shows Mash Bonigala's review on the homepage. The Ajayi
+	   Popcorn success story page keeps its own video, photo and text. */
+	$home_defaults = array(
+		'ajayi-popcorn' => array(
+			'brand'         => __( '6 Figure Seller', 'advay-theme' ),
+			'quote'         => __( 'If you are looking for a reliable fulfilment partner with exceptional customer service, look no further than Elite Prep Center!', 'advay-theme' ),
+			'founder'       => __( 'Mash Bonigala', 'advay-theme' ),
+			'founder_role'  => '',
+			'video'         => $videos['ajayi-popcorn'],
+			'founder_image' => $posters['ajayi-popcorn'],
+		),
 	);
 
 	$front = advay_acf_front_id();
@@ -364,7 +377,7 @@ function advay_home_testimonial_clips() {
 			continue;
 		}
 
-		$story = advay_get_success_story( $slug );
+		$story = isset( $home_defaults[ $slug ] ) ? $home_defaults[ $slug ] : advay_get_success_story( $slug );
 		$video = '';
 		if ( ! empty( $story['video'] ) ) {
 			$video = $story['video'];
