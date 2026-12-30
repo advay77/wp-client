@@ -15,7 +15,7 @@ $stories = advay_success_story_nav_cards();
 				<img src="<?php echo esc_url( $story['src'] ); ?>" alt="<?php echo esc_attr( $story['alt'] ); ?>" loading="lazy" decoding="async">
 				<span class="st-overlay">
 					<span class="st-brand"><?php echo esc_html( $story['brand'] ); ?></span>
-					<span class="st-more"><?php esc_html_e( 'Read More', 'advay-theme' ); ?></span>
+					<span class="st-more"><?php echo esc_html( advay_label( 'label_read_more', __( 'Read More', 'advay-theme' ) ) ); ?></span>
 				</span>
 			</a>
 		<?php endforeach; ?>

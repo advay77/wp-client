@@ -79,7 +79,7 @@ foreach ( $milestones_defaults as $i => $row ) {
 $gallery_defaults = array(
 	array(
 		'src' => advay_asset_uri( 'images/svc-warehouse.jpg' ),
-		'alt' => __( 'ElitePrep warehouse aisles', 'advay-theme' ),
+		'alt' => __( 'Elite Prep warehouse aisles', 'advay-theme' ),
 	),
 	array(
 		'src' => advay_asset_uri( 'images/client-success.jpg' ),
@@ -87,7 +87,7 @@ $gallery_defaults = array(
 	),
 	array(
 		'src' => advay_asset_uri( 'images/founder3.jpeg' ),
-		'alt' => __( 'Leadership at ElitePrep Center', 'advay-theme' ),
+		'alt' => __( 'Leadership at Elite Prep Center', 'advay-theme' ),
 	),
 	array(
 		'src' => advay_asset_uri( 'images/founder4.jpeg' ),
@@ -121,7 +121,7 @@ if ( empty( $gallery ) ) {
 }
 
 $os_eyebrow        = advay_page_acf( $slug, 'our_story_eyebrow', __( 'Our Story', 'advay-theme' ) );
-$os_heading        = advay_page_acf( $slug, 'our_story_heading', __( 'ElitePrep Center is built on a simple idea:', 'advay-theme' ) );
+$os_heading        = advay_page_acf( $slug, 'our_story_heading', __( 'Elite Prep Center is built on a simple idea:', 'advay-theme' ) );
 $os_heading_accent = advay_page_acf( $slug, 'our_story_heading_accent', __( 'getting your units to market', 'advay-theme' ) );
 $os_heading_after  = advay_page_acf( $slug, 'our_story_heading_after', __( ' should feel effortless, not risky.', 'advay-theme' ) );
 $os_aside          = advay_page_acf( $slug, 'our_story_aside', __( 'We focus on what happens before the errors — receiving, prep, and forward — not damage control after. Every brand deserves a clear paper trail from dock to fulfillment center.', 'advay-theme' ) );
@@ -132,16 +132,22 @@ $os_vision_label   = advay_page_acf( $slug, 'our_story_vision_label', __( 'Visio
 $os_vision         = advay_page_acf( $slug, 'our_story_vision', __( 'To help build a million consumer brands scale faster by becoming the supply chain partner behind their growth.', 'advay-theme' ) );
 $os_tl_eyebrow     = advay_page_acf( $slug, 'our_story_timeline_eyebrow', __( 'Our journey', 'advay-theme' ) );
 $os_tl_heading     = advay_page_acf( $slug, 'our_story_timeline_heading', __( 'From vision to reality', 'advay-theme' ) );
-$os_tl_lead        = advay_page_acf( $slug, 'our_story_timeline_lead', __( 'From a home garage to a specialized multi-channel 3PL — the milestones that shaped ElitePrep Center.', 'advay-theme' ) );
-$os_gal_heading    = advay_page_acf( $slug, 'our_story_gallery_heading', __( 'Life at ElitePrep', 'advay-theme' ) );
+$os_tl_lead        = advay_page_acf( $slug, 'our_story_timeline_lead', __( 'From a home garage to a specialized multi-channel 3PL — the milestones that shaped Elite Prep Center.', 'advay-theme' ) );
+$os_gal_heading    = advay_page_acf( $slug, 'our_story_gallery_heading', __( 'Life at Elite Prep', 'advay-theme' ) );
 $os_gal_lead       = advay_page_acf( $slug, 'our_story_gallery_lead', __( 'The people, the floor, and the work behind every shipment.', 'advay-theme' ) );
 $os_cta_heading    = advay_page_acf( $slug, 'our_story_cta_heading', __( 'Ready to prep with a team that gets it?', 'advay-theme' ) );
 $os_cta_p          = advay_page_acf( $slug, 'our_story_cta_primary', '' );
 $os_cta_s          = advay_page_acf( $slug, 'our_story_cta_secondary', '' );
 $os_cta_p_label    = advay_acf_link_title( $os_cta_p, __( 'One-click onboarding', 'advay-theme' ) );
 $os_cta_p_url      = advay_acf_link_url( $os_cta_p, advay_onboarding_url() );
-$os_cta_s_label    = advay_acf_link_title( $os_cta_s, __( 'Book a call', 'advay-theme' ) );
+$os_cta_s_label    = advay_acf_link_title( $os_cta_s, __( 'Schedule a call', 'advay-theme' ) );
 $os_cta_s_url      = advay_acf_book_call_link_url( $os_cta_s, advay_book_call_url() );
+
+/* About-us brand styling: always “Elite Prep” (two words), even if ACF still has ElitePrep. */
+$os_heading     = advay_elite_prep_spacing( $os_heading );
+$os_tl_lead     = advay_elite_prep_spacing( $os_tl_lead );
+$os_gal_heading = advay_elite_prep_spacing( $os_gal_heading );
+$os_cta_heading = advay_elite_prep_spacing( $os_cta_heading );
 
 get_header();
 ?>
@@ -185,7 +191,7 @@ get_header();
 	</section>
 
 	<section class="os-mission" aria-labelledby="os-mission-heading">
-		<div class="os-mission-bg" aria-hidden="true"></div>
+		<div class="os-mission-bg" aria-hidden="true"<?php echo advay_mission_bg_style(); ?>></div>
 		<div class="container os-mission-inner">
 			<div class="os-mission-block os-mission-block--mission" data-os-reveal="left">
 				<div class="os-mission-label-row">
@@ -237,7 +243,7 @@ get_header();
 		</div>
 	</section>
 
-	<section class="os-gallery" aria-label="<?php esc_attr_e( 'Life at ElitePrep', 'advay-theme' ); ?>">
+	<section class="os-gallery" aria-label="<?php esc_attr_e( 'Life at Elite Prep', 'advay-theme' ); ?>">
 		<div class="container os-gallery-head">
 			<h2><?php echo esc_html( $os_gal_heading ); ?></h2>
 			<p><?php echo esc_html( $os_gal_lead ); ?></p>

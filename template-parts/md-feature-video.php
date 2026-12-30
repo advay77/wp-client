@@ -14,11 +14,13 @@ $video_class   = ! empty( $args['video_class'] ) ? $args['video_class'] : '';
 $video_url     = ! empty( $args['video_url'] ) ? $args['video_url'] : advay_md_feature_video_url();
 $poster        = ! empty( $args['poster'] ) ? $args['poster'] : '';
 $aria_label    = ! empty( $args['aria_label'] ) ? $args['aria_label'] : __( 'Managing Director video message', 'advay-theme' );
+/* hover: play on hover (desktop) / when scrolled into view (mobile), like the testimonial videos. */
+$play_mode     = ( ! empty( $args['play'] ) && 'hover' === $args['play'] ) ? 'hover' : 'auto';
 ?>
-<div class="<?php echo esc_attr( $wrapper_class ); ?>">
+<div class="<?php echo esc_attr( $wrapper_class ); ?>" data-play="<?php echo esc_attr( $play_mode ); ?>">
 	<video
 		class="<?php echo esc_attr( $video_class ); ?>"
-		autoplay
+		<?php echo 'auto' === $play_mode ? 'autoplay' : ''; ?>
 		muted
 		loop
 		playsinline

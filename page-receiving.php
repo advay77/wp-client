@@ -43,8 +43,8 @@ $stations_defaults = array(
 	array(
 		'id'    => 'returns',
 		'tag'   => __( 'Station 05 — Reverse logistics', 'advay-theme' ),
-		'title' => __( 'Returns & Reverse Logistics', 'advay-theme' ),
-		'desc'  => __( 'Inspected, restocked, or disposed of — so returns never sit as dead inventory.', 'advay-theme' ),
+		'title' => __( 'Returns, Removals & Reverse Logistics', 'advay-theme' ),
+		'desc'  => __( 'Inspected, restocked, removed, or disposed of — so returns and FBA removals never sit as dead inventory.', 'advay-theme' ),
 	),
 );
 

@@ -32,7 +32,7 @@ $founder_caption    = ! empty( $story['founder_caption'] ) ? $story['founder_cap
 	<section class="ss-hero" aria-labelledby="ss-hero-heading">
 		<div class="container ss-hero-grid">
 			<div class="ss-hero-copy">
-				<p class="ss-tag"><?php esc_html_e( 'Success story', 'advay-theme' ); ?></p>
+				<p class="ss-tag"><?php echo esc_html( advay_get_acf( 'ss_chrome_eyebrow', __( 'Success story', 'advay-theme' ), 'option' ) ); ?></p>
 				<p class="ss-brand"><?php echo esc_html( $story['brand'] ); ?></p>
 				<h1 id="ss-hero-heading">
 					<?php echo esc_html( $story['headline_prefix'] ); ?>
@@ -41,7 +41,7 @@ $founder_caption    = ! empty( $story['founder_caption'] ) ? $story['founder_cap
 				<p class="ss-lead"><?php echo esc_html( $story['lead'] ); ?></p>
 				<?php if ( $video_url ) : ?>
 					<a class="ss-btn ss-btn--primary" href="#ss-hero-video">
-						<?php esc_html_e( 'Watch their story', 'advay-theme' ); ?>
+						<?php echo esc_html( advay_get_acf( 'ss_chrome_watch', __( 'Watch their story', 'advay-theme' ), 'option' ) ); ?>
 						<span class="ss-btn-play" aria-hidden="true"></span>
 					</a>
 				<?php endif; ?>
@@ -127,7 +127,7 @@ $founder_caption    = ! empty( $story['founder_caption'] ) ? $story['founder_cap
 
 	<section class="ss-results" aria-labelledby="ss-results-heading">
 		<div class="container">
-			<h2 id="ss-results-heading" class="ss-section-title"><?php esc_html_e( 'The results', 'advay-theme' ); ?></h2>
+			<h2 id="ss-results-heading" class="ss-section-title"><?php echo esc_html( advay_get_acf( 'ss_chrome_results', __( 'The results', 'advay-theme' ), 'option' ) ); ?></h2>
 			<ul class="ss-results-grid">
 				<?php foreach ( $results as $stat ) : ?>
 					<li>
@@ -169,7 +169,7 @@ $founder_caption    = ! empty( $story['founder_caption'] ) ? $story['founder_cap
 				<?php if ( $video_url ) : ?>
 					<a class="ss-quote-link" href="#ss-hero-video">
 						<span class="ss-link-play" aria-hidden="true"></span>
-						<?php esc_html_e( 'Watch the full testimonial', 'advay-theme' ); ?>
+						<?php echo esc_html( advay_get_acf( 'ss_chrome_watch_full', __( 'Watch the full testimonial', 'advay-theme' ), 'option' ) ); ?>
 					</a>
 				<?php endif; ?>
 			</div>
@@ -178,11 +178,11 @@ $founder_caption    = ! empty( $story['founder_caption'] ) ? $story['founder_cap
 
 	<section class="ss-transform" aria-labelledby="ss-transform-heading">
 		<div class="container">
-			<h2 id="ss-transform-heading" class="ss-section-title"><?php esc_html_e( 'The transformation', 'advay-theme' ); ?></h2>
+			<h2 id="ss-transform-heading" class="ss-section-title"><?php echo esc_html( advay_get_acf( 'ss_chrome_transformation', __( 'The transformation', 'advay-theme' ), 'option' ) ); ?></h2>
 			<div class="ss-transform-wrap">
 				<article class="ss-transform-box ss-transform-box--before">
 					<h3>
-						<span><?php esc_html_e( 'Before', 'advay-theme' ); ?></span>
+						<span><?php echo esc_html( advay_get_acf( 'ss_chrome_before', __( 'Before', 'advay-theme' ), 'option' ) ); ?></span>
 						<span class="ss-transform-badge ss-transform-badge--before" aria-hidden="true"></span>
 					</h3>
 					<ul class="ss-list ss-list--before">
@@ -194,7 +194,7 @@ $founder_caption    = ! empty( $story['founder_caption'] ) ? $story['founder_cap
 				<span class="ss-transform-arrow" aria-hidden="true"></span>
 				<article class="ss-transform-box ss-transform-box--after">
 					<h3>
-						<span><?php esc_html_e( 'After', 'advay-theme' ); ?></span>
+						<span><?php echo esc_html( advay_get_acf( 'ss_chrome_after', __( 'After', 'advay-theme' ), 'option' ) ); ?></span>
 						<span class="ss-transform-badge ss-transform-badge--after" aria-hidden="true"></span>
 					</h3>
 					<ul class="ss-list ss-list--after">
@@ -211,10 +211,10 @@ $founder_caption    = ! empty( $story['founder_caption'] ) ? $story['founder_cap
 
 	<section class="ss-cta">
 		<div class="container ss-cta-inner">
-			<h2><?php esc_html_e( 'Want a similar outcome for your business?', 'advay-theme' ); ?></h2>
-			<p><?php esc_html_e( 'Get marketplace-ready prep, clear reporting, and a partner who knows your name.', 'advay-theme' ); ?></p>
+			<h2><?php echo esc_html( advay_get_acf( 'ss_chrome_cta_heading', __( 'Want a similar outcome for your business?', 'advay-theme' ), 'option' ) ); ?></h2>
+			<p><?php echo esc_html( advay_get_acf( 'ss_chrome_cta_copy', __( 'Get marketplace-ready prep, clear reporting, and a partner who knows your name.', 'advay-theme' ), 'option' ) ); ?></p>
 			<a class="ss-btn ss-btn--cta" href="<?php echo esc_url( advay_onboarding_url() ); ?>">
-				<?php esc_html_e( 'Let\'s start a conversation', 'advay-theme' ); ?>
+				<?php echo esc_html( advay_get_acf( 'ss_chrome_cta_button', __( 'Let\'s start a conversation', 'advay-theme' ), 'option' ) ); ?>
 				<span class="ss-btn-arrow" aria-hidden="true"></span>
 			</a>
 		</div>

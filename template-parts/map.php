@@ -12,7 +12,7 @@ $hubs = array(
 		'miles'   => __( '17 miles', 'advay-theme' ),
 		'drive'   => __( '22 min drive', 'advay-theme' ),
 		'market'  => __( 'Amazon FBA', 'advay-theme' ),
-		'img'     => advay_asset_uri( 'images/amazon.svg' ),
+		'img'     => advay_media_image( 'map_pin_amazon', advay_asset_uri( 'images/amazon.svg' ) ),
 		'photo'   => 'images/amazon.jpeg',
 		'tz'      => __( 'Eastern Time (ET)', 'advay-theme' ),
 		'tzname'  => 'America/New_York',
@@ -26,7 +26,7 @@ $hubs = array(
 		'miles'   => __( '44 miles', 'advay-theme' ),
 		'drive'   => __( '47 min drive', 'advay-theme' ),
 		'market'  => __( 'Walmart WFS', 'advay-theme' ),
-		'img'     => advay_asset_uri( 'images/walmart.svg' ),
+		'img'     => advay_media_image( 'map_pin_walmart', advay_asset_uri( 'images/walmart.svg' ) ),
 		'photo'   => 'images/walmart.jpeg',
 		'tz'      => __( 'Eastern Time (ET)', 'advay-theme' ),
 		'tzname'  => 'America/New_York',
@@ -40,7 +40,7 @@ $hubs = array(
 		'miles'   => __( '36 miles', 'advay-theme' ),
 		'drive'   => __( '38 min drive', 'advay-theme' ),
 		'market'  => __( 'TikTok Shop', 'advay-theme' ),
-		'img'     => advay_asset_uri( 'images/tiktok.svg' ),
+		'img'     => advay_media_image( 'map_pin_tiktok', advay_asset_uri( 'images/tiktok.svg' ) ),
 		'photo'   => 'images/tiktok.jpeg',
 		'tz'      => __( 'Eastern Time (ET)', 'advay-theme' ),
 		'tzname'  => 'America/New_York',
@@ -57,8 +57,9 @@ foreach ( $hubs as $i => &$hub_ref ) {
 	$hub_ref['drive']  = advay_get_acf( 'home_map_hub_' . $n . '_drive', $hub_ref['drive'], $front );
 	$hub_ref['market'] = advay_get_acf( 'home_map_hub_' . $n . '_market', $hub_ref['market'], $front );
 	$hub_ref['meta']   = advay_get_acf( 'home_map_hub_' . $n . '_meta', $hub_ref['meta'], $front );
-	$photo_path = get_template_directory() . '/assets/' . $hub_ref['photo'];
-	$hub_ref['photo'] = file_exists( $photo_path ) ? advay_asset_uri( $hub_ref['photo'] ) : '';
+	$photo_path   = get_template_directory() . '/assets/' . $hub_ref['photo'];
+	$asset_photo  = file_exists( $photo_path ) ? advay_asset_uri( $hub_ref['photo'] ) : '';
+	$hub_ref['photo'] = advay_acf_image_url( advay_get_acf( 'home_map_hub_' . $n . '_photo', '', $front ), $asset_photo );
 }
 unset( $hub_ref );
 
@@ -99,25 +100,25 @@ $map_onboard      = advay_get_acf( 'home_map_onboard_label', __( 'One-click onbo
 						<div class="map-detail-keyfacts">
 							<span class="map-detail-kf">
 								<b data-detail-miles></b>
-								<i><?php esc_html_e( 'from EPC', 'advay-theme' ); ?></i>
+								<i><?php echo esc_html( advay_label( 'map_label_from', __( 'from EPC', 'advay-theme' ) ) ); ?></i>
 							</span>
 							<span class="map-detail-kf">
 								<b data-detail-drive></b>
-								<i><?php esc_html_e( 'drive time', 'advay-theme' ); ?></i>
+								<i><?php echo esc_html( advay_label( 'map_label_drive', __( 'drive time', 'advay-theme' ) ) ); ?></i>
 							</span>
 						</div>
 
 						<dl class="map-detail-rows">
 							<div class="map-detail-row">
-								<dt><?php esc_html_e( 'Address', 'advay-theme' ); ?></dt>
+								<dt><?php echo esc_html( advay_label( 'map_label_address', __( 'Address', 'advay-theme' ) ) ); ?></dt>
 								<dd data-detail-addr></dd>
 							</div>
 							<div class="map-detail-row">
-								<dt><?php esc_html_e( 'Time zone', 'advay-theme' ); ?></dt>
+								<dt><?php echo esc_html( advay_label( 'map_label_tz', __( 'Time zone', 'advay-theme' ) ) ); ?></dt>
 								<dd data-detail-tz></dd>
 							</div>
 							<div class="map-detail-row">
-								<dt><?php esc_html_e( 'Local time now', 'advay-theme' ); ?></dt>
+								<dt><?php echo esc_html( advay_label( 'map_label_local_time', __( 'Local time now', 'advay-theme' ) ) ); ?></dt>
 								<dd data-detail-localtime>&mdash;</dd>
 							</div>
 						</dl>
@@ -160,7 +161,7 @@ $map_onboard      = advay_get_acf( 'home_map_onboard_label', __( 'One-click onbo
 							<em><?php echo esc_html( $hub['addr'] ); ?></em>
 							<b><?php echo esc_html( $hub['meta'] ); ?></b>
 						</span>
-						<span class="map-hub-cue" aria-hidden="true"><?php esc_html_e( 'Click to expand', 'advay-theme' ); ?></span>
+						<span class="map-hub-cue" aria-hidden="true"><?php echo esc_html( advay_label( 'map_label_expand', __( 'Click to expand', 'advay-theme' ) ) ); ?></span>
 					</button>
 				<?php endforeach; ?>
 			</div>

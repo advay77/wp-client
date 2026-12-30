@@ -251,7 +251,7 @@ function advay_home_brands_case_studies() {
 			'file'     => 'images/brand-daka.png',
 			'initials' => 'DV',
 			'quote'    => __( 'Vitamin labeling and lot tracking used to slow every inbound. EPC keeps our FBA prep compliant so supplements stay in stock without account risk.', 'advay-theme' ),
-			'author'   => __( 'Brian McNeill', 'advay-theme' ),
+			'author'   => __( 'Brian McNeil', 'advay-theme' ),
 			'role'     => __( 'Founder, Daka Vitamins', 'advay-theme' ),
 			'stats'    => array(
 				array( 'n' => '99.8%', 'l' => __( 'Label accuracy', 'advay-theme' ) ),
@@ -264,7 +264,7 @@ function advay_home_brands_case_studies() {
 			'file'     => 'images/brand-gainz.jpg',
 			'initials' => 'GA',
 			'quote'    => __( 'Supplement prep has zero room for labeling errors. EPC\'s inspection and FNSKU process keeps our Amazon account clean and in stock.', 'advay-theme' ),
-			'author'   => __( 'Devon Cross', 'advay-theme' ),
+			'author'   => __( 'David Bennett', 'advay-theme' ),
 			'role'     => __( 'Founder, Gainz & Airplanes', 'advay-theme' ),
 			'stats'    => array(
 				array( 'n' => '99.6%', 'l' => __( 'Prep accuracy', 'advay-theme' ) ),
@@ -304,7 +304,7 @@ function advay_home_brands_case_studies() {
 		$n = $i + 1;
 
 		/* Success Story CPT is source of truth for quote / attribution when present. */
-		if ( function_exists( 'advay_get_success_story' ) && ! empty( $brand['slug'] ) ) {
+		if ( function_exists( 'advay_get_success_story' ) && ! empty( $brand['slug'] ) && 'docamax' !== $brand['slug'] ) {
 			$story = advay_get_success_story( $brand['slug'] );
 			if ( ! empty( $story['brand'] ) ) {
 				$brand['name'] = $story['brand'];
@@ -321,9 +321,16 @@ function advay_home_brands_case_studies() {
 		}
 
 		$brand['name']   = advay_get_acf( 'home_cs_' . $n . '_name', $brand['name'], $front );
-		$brand['quote']  = advay_get_acf( 'home_cs_' . $n . '_quote', $brand['quote'], $front );
-		$brand['author'] = advay_get_acf( 'home_cs_' . $n . '_author', $brand['author'], $front );
+		$brand['quote']  = advay_elite_prep_spacing( advay_get_acf( 'home_cs_' . $n . '_quote', $brand['quote'], $front ) );
+		$brand['author'] = advay_correct_public_name( advay_get_acf( 'home_cs_' . $n . '_author', $brand['author'], $front ) );
 		$brand['role']   = advay_get_acf( 'home_cs_' . $n . '_role', $brand['role'], $front );
+
+		if ( 'docamax' === $brand['slug'] || false !== stripos( (string) $brand['name'], 'docamax' ) ) {
+			$brand['slug']     = 'littlebay-caribbean-kitchen';
+			$brand['name']     = __( 'Little Caribbean Kitchen', 'advay-theme' );
+			$brand['file']     = 'images/brand-littlebay.jpg';
+			$brand['initials'] = 'LC';
+		}
 		$brand['stats'][0]['n'] = advay_get_acf( 'home_cs_' . $n . '_stat1_n', $brand['stats'][0]['n'], $front );
 		$brand['stats'][0]['l'] = advay_get_acf( 'home_cs_' . $n . '_stat1_l', $brand['stats'][0]['l'], $front );
 		$brand['stats'][1]['n'] = advay_get_acf( 'home_cs_' . $n . '_stat2_n', $brand['stats'][1]['n'], $front );
@@ -332,6 +339,22 @@ function advay_home_brands_case_studies() {
 		$path = get_template_directory() . '/assets/' . $brand['file'];
 		$fallback = file_exists( $path ) ? advay_asset_uri( $brand['file'] ) : '';
 		$brand['logo_src'] = advay_acf_image_url( $logo, $fallback );
+	}
+	unset( $brand );
+
+	$used = array();
+	foreach ( $defaults as &$brand ) {
+		$src = isset( $brand['logo_src'] ) ? (string) $brand['logo_src'] : '';
+		if ( $src && in_array( $src, $used, true ) ) {
+			$path = get_template_directory() . '/assets/' . $brand['file'];
+			$brand['logo_src'] = file_exists( $path ) ? advay_asset_uri( $brand['file'] ) : '';
+			if ( $brand['logo_src'] && in_array( $brand['logo_src'], $used, true ) ) {
+				$brand['logo_src'] = '';
+			}
+		}
+		if ( ! empty( $brand['logo_src'] ) ) {
+			$used[] = $brand['logo_src'];
+		}
 	}
 	unset( $brand );
 

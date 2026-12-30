@@ -76,17 +76,24 @@ $read_cs = advay_get_acf( 'home_brands_read_label', __( 'Read Case Study', 'adva
 					<?php echo 0 === $i ? '' : 'hidden'; ?>
 				>
 					<div class="cs-quote">
-						<p class="cs-text"><?php echo esc_html( $brand['quote'] ); ?></p>
+						<p class="cs-text"><?php echo advay_ss_format_quote( $brand['quote'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></p>
 						<div class="cs-author">
 							<span class="cs-avatar" aria-hidden="true"><?php echo esc_html( $brand['initials'] ); ?></span>
 							<span class="cs-author-meta">
 								<strong><?php echo esc_html( $brand['author'] ); ?></strong>
 							</span>
 						</div>
-						<a class="cs-link" href="<?php echo esc_url( advay_success_story_url( $brand['slug'] ) ); ?>">
-							<?php echo esc_html( $read_cs ); ?>
-							<span aria-hidden="true">&rarr;</span>
-						</a>
+						<?php if ( 'docamax' === $brand['slug'] ) : ?>
+							<a class="cs-link" href="<?php echo esc_url( home_url( '/#testimonials' ) ); ?>">
+								<?php echo esc_html( advay_get_acf( 'trust_watch_review', __( 'Watch the review', 'advay-theme' ), 'option' ) ); ?>
+								<span aria-hidden="true">&rarr;</span>
+							</a>
+						<?php else : ?>
+							<a class="cs-link" href="<?php echo esc_url( advay_success_story_url( $brand['slug'] ) ); ?>">
+								<?php echo esc_html( $read_cs ); ?>
+								<span aria-hidden="true">&rarr;</span>
+							</a>
+						<?php endif; ?>
 					</div>
 					<div class="cs-stats">
 						<?php foreach ( $brand['stats'] as $stat ) : ?>

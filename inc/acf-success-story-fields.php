@@ -47,7 +47,7 @@ function advay_register_success_story_acf_fields() {
 	$fields = array(
 		array(
 			'key'   => 'field_ss_tab_hero',
-			'label' => 'Hero',
+			'label' => 'Success Story ▸ Hero',
 			'type'  => 'tab',
 		),
 		array(
@@ -88,6 +88,16 @@ function advay_register_success_story_acf_fields() {
 			'instructions'  => 'Used when no video URL is set. Also set Featured Image for nav cards.',
 		),
 		array(
+			'key'           => 'field_ss_card_image',
+			'label'         => 'Menu card image',
+			'name'          => 'ss_card_image',
+			'type'          => 'image',
+			'return_format' => 'array',
+			'preview_size'  => 'medium',
+			'library'       => 'all',
+			'instructions'  => 'The photo on this story\'s card in the top "Success stories" menu. Empty = the picture shown now.',
+		),
+		array(
 			'key'          => 'field_ss_video_url',
 			'label'        => 'Testimonial video URL',
 			'name'         => 'ss_video_url',
@@ -96,7 +106,7 @@ function advay_register_success_story_acf_fields() {
 		),
 		array(
 			'key'   => 'field_ss_tab_before',
-			'label' => 'Before EPC',
+			'label' => 'Success Story ▸ Before EPC',
 			'type'  => 'tab',
 		),
 		array(
@@ -139,7 +149,7 @@ function advay_register_success_story_acf_fields() {
 		),
 		array(
 			'key'   => 'field_ss_tab_strategy',
-			'label' => 'What EPC did',
+			'label' => 'Success Story ▸ What EPC did',
 			'type'  => 'tab',
 		),
 		array(
@@ -177,7 +187,7 @@ function advay_register_success_story_acf_fields() {
 
 	$fields[] = array(
 		'key'   => 'field_ss_tab_results',
-		'label' => 'Results',
+		'label' => 'Success Story ▸ Results',
 		'type'  => 'tab',
 	);
 	$fields[] = array(
@@ -219,7 +229,7 @@ function advay_register_success_story_acf_fields() {
 
 	$fields[] = array(
 		'key'   => 'field_ss_tab_quote',
-		'label' => 'Quote / founder',
+		'label' => 'Success Story ▸ Quote / founder',
 		'type'  => 'tab',
 	);
 	$fields[] = array(
@@ -259,7 +269,7 @@ function advay_register_success_story_acf_fields() {
 
 	$fields[] = array(
 		'key'   => 'field_ss_tab_transform',
-		'label' => 'Transformation',
+		'label' => 'Success Story ▸ Transformation',
 		'type'  => 'tab',
 	);
 

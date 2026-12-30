@@ -503,6 +503,40 @@
 			return;
 		}
 
+		/* Same behaviour as the testimonial clips: hover to play on desktop,
+		   play while on screen on touch / small screens. */
+		function bindHoverPlay(wrap, video) {
+			var isTouch = window.matchMedia('(hover: none), (max-width: 767px)').matches;
+			function tryPlay() {
+				var p = video.play();
+				if (p && p.catch) {
+					p.catch(function () {});
+				}
+			}
+			video.pause();
+			if (isTouch) {
+				if ('IntersectionObserver' in window) {
+					new IntersectionObserver(
+						function (entries) {
+							entries.forEach(function (entry) {
+								if (entry.isIntersecting) {
+									tryPlay();
+								} else {
+									video.pause();
+								}
+							});
+						},
+						{ threshold: 0.35 }
+					).observe(wrap);
+				}
+				return;
+			}
+			wrap.addEventListener('mouseenter', tryPlay);
+			wrap.addEventListener('mouseleave', function () {
+				video.pause();
+			});
+		}
+
 		function syncMute(muted) {
 			wraps.forEach(function (wrap) {
 				var video = wrap.querySelector('video');
@@ -533,9 +567,13 @@
 			video.muted = true;
 			video.setAttribute('playsinline', '');
 			video.setAttribute('webkit-playsinline', '');
-			var play = video.play();
-			if (play && play.catch) {
-				play.catch(function () {});
+			if (wrap.getAttribute('data-play') === 'hover') {
+				bindHoverPlay(wrap, video);
+			} else {
+				var play = video.play();
+				if (play && play.catch) {
+					play.catch(function () {});
+				}
 			}
 			if (btn) {
 				btn.addEventListener('click', function (event) {

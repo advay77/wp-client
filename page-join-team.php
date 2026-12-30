@@ -33,7 +33,7 @@ $slug = 'join-our-team';
 	</section>
 
 	<section class="os-mission jt-mission" aria-labelledby="jt-vision-heading">
-		<div class="os-mission-bg" aria-hidden="true"></div>
+		<div class="os-mission-bg" aria-hidden="true"<?php echo advay_mission_bg_style(); ?>></div>
 		<div class="container os-mission-inner">
 			<div class="os-mission-block">
 				<p class="os-mission-label" id="jt-vision-heading"><?php echo esc_html( advay_page_acf( $slug, 'jt_vision_label', __( 'Vision', 'advay-theme' ) ) ); ?></p>

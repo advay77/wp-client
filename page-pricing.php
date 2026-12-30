@@ -11,11 +11,11 @@
 get_header();
 
 $groups = array(
-	'prep'     => __( 'Prep', 'advay-theme' ),
-	'inbound'  => __( 'Inbound', 'advay-theme' ),
-	'storage'  => __( 'Storage', 'advay-theme' ),
-	'outbound' => __( 'Outbound', 'advay-theme' ),
-	'labor'    => __( 'Labor & extras', 'advay-theme' ),
+	'prep'     => advay_page_acf( 'pricing', 'pricing_group_prep', __( 'Prep', 'advay-theme' ) ),
+	'inbound'  => advay_page_acf( 'pricing', 'pricing_group_inbound', __( 'Inbound', 'advay-theme' ) ),
+	'storage'  => advay_page_acf( 'pricing', 'pricing_group_storage', __( 'Storage', 'advay-theme' ) ),
+	'outbound' => advay_page_acf( 'pricing', 'pricing_group_outbound', __( 'Outbound', 'advay-theme' ) ),
+	'labor'    => advay_page_acf( 'pricing', 'pricing_group_labor', __( 'Labor & extras', 'advay-theme' ) ),
 );
 
 $highlight_defaults = array(
@@ -55,9 +55,9 @@ foreach ( $highlight_defaults as $i => $row ) {
 <main id="main-content" class="pricing-page">
 	<section class="pricing-hero">
 		<div class="container">
-			<p class="eyebrow"><?php esc_html_e( 'Get started', 'advay-theme' ); ?></p>
-			<h1><?php esc_html_e( 'Pricing', 'advay-theme' ); ?></h1>
-			<p class="lead"><?php esc_html_e( 'Published prep rates for Amazon FBA, Walmart WFS, and TikTok Shop. Volume programs and odd SKUs still get a custom quote.', 'advay-theme' ); ?></p>
+			<p class="eyebrow"><?php echo esc_html( advay_page_acf( 'pricing', 'pricing_hero_eyebrow', __( 'Get started', 'advay-theme' ) ) ); ?></p>
+			<h1><?php echo esc_html( advay_page_acf( 'pricing', 'pricing_hero_heading', __( 'Pricing', 'advay-theme' ) ) ); ?></h1>
+			<p class="lead"><?php echo esc_html( advay_page_acf( 'pricing', 'pricing_hero_lead', __( 'Published prep rates for Amazon FBA, Walmart WFS, and TikTok Shop. Volume programs and odd SKUs still get a custom quote.', 'advay-theme' ) ) ); ?></p>
 		</div>
 	</section>
 
@@ -79,13 +79,13 @@ foreach ( $highlight_defaults as $i => $row ) {
 		<div class="container">
 			<div class="pricing-toolbar">
 				<div class="pricing-filters" role="tablist" aria-label="<?php esc_attr_e( 'Filter rates', 'advay-theme' ); ?>">
-					<button type="button" class="is-active" data-filter="all"><?php esc_html_e( 'All', 'advay-theme' ); ?></button>
-					<button type="button" data-filter="standard"><?php esc_html_e( 'Standard', 'advay-theme' ); ?></button>
-					<button type="button" data-filter="addon"><?php esc_html_e( 'Add-on', 'advay-theme' ); ?></button>
+					<button type="button" class="is-active" data-filter="all"><?php echo esc_html( advay_label( 'pricing_filter_all', __( 'All', 'advay-theme' ) ) ); ?></button>
+					<button type="button" data-filter="standard"><?php echo esc_html( advay_label( 'pricing_filter_standard', __( 'Standard', 'advay-theme' ) ) ); ?></button>
+					<button type="button" data-filter="addon"><?php echo esc_html( advay_label( 'pricing_filter_addon', __( 'Add-on', 'advay-theme' ) ) ); ?></button>
 				</div>
 				<label class="pricing-search">
-					<span><?php esc_html_e( 'Search', 'advay-theme' ); ?></span>
-					<input type="search" id="pricing-search" placeholder="<?php esc_attr_e( 'Prep, storage, container…', 'advay-theme' ); ?>">
+					<span><?php echo esc_html( advay_label( 'pricing_search_label', __( 'Search', 'advay-theme' ) ) ); ?></span>
+					<input type="search" id="pricing-search" placeholder="<?php echo esc_attr( advay_label( 'pricing_search_hint', __( 'Prep, storage, container…', 'advay-theme' ) ) ); ?>">
 				</label>
 			</div>
 
@@ -122,12 +122,12 @@ foreach ( $highlight_defaults as $i => $row ) {
 				</div>
 			<?php endforeach; ?>
 
-			<p class="pricing-empty" hidden><?php esc_html_e( 'No rates match that search.', 'advay-theme' ); ?></p>
+			<p class="pricing-empty" hidden><?php echo esc_html( advay_page_acf( 'pricing', 'pricing_empty', __( 'No rates match that search.', 'advay-theme' ) ) ); ?></p>
 
 			<div class="pricing-cta">
-				<p><?php esc_html_e( 'Need a SKU-level program? Send volume, marketplace, and timing.', 'advay-theme' ); ?></p>
+				<p><?php echo esc_html( advay_page_acf( 'pricing', 'pricing_cta_copy', __( 'Need a SKU-level program? Send volume, marketplace, and timing.', 'advay-theme' ) ) ); ?></p>
 				<a class="button button-primary" href="<?php echo esc_url( advay_quote_url() ); ?>">
-					<?php esc_html_e( 'Get a custom quote', 'advay-theme' ); ?>
+					<?php echo esc_html( advay_page_acf( 'pricing', 'pricing_cta_button', __( 'Get a custom quote', 'advay-theme' ) ) ); ?>
 					<span class="btn-arrow" aria-hidden="true"></span>
 				</a>
 			</div>

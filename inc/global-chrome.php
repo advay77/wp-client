@@ -152,7 +152,7 @@ function advay_mega_company_cards() {
 	$defaults = array(
 		array(
 			'title' => __( 'Our Story', 'advay-theme' ),
-			'desc'  => __( 'Learn how ElitePrep Center has grown over the years.', 'advay-theme' ),
+			'desc'  => __( 'Learn how Elite Prep Center has grown over the years.', 'advay-theme' ),
 			'url'   => advay_our_story_url(),
 			'img'   => advay_theme_image( 'images/svc-warehouse.jpg', advay_asset_uri( 'images/company-placeholder.svg' ) ),
 			'alt'   => __( 'Warehouse trucks and inbound dock operations', 'advay-theme' ),
@@ -170,7 +170,7 @@ function advay_mega_company_cards() {
 				'images/client-success.jpg',
 				advay_asset_uri( 'images/company-placeholder.svg' )
 			),
-			'alt'   => __( 'Managing Director at ElitePrep Center', 'advay-theme' ),
+			'alt'   => __( 'Managing Director at Elite Prep Center', 'advay-theme' ),
 			'keys'  => array(
 				'title' => 'mega_company_2_title',
 				'desc'  => 'mega_company_2_desc',

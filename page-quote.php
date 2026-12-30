@@ -17,6 +17,7 @@ $slug = 'quote';
 $quote_eyebrow = advay_page_acf( $slug, 'quote_eyebrow', __( 'Get started', 'advay-theme' ) );
 $quote_heading = advay_page_acf( $slug, 'quote_heading', __( 'Get an Instant Quote', 'advay-theme' ) );
 $quote_lead    = advay_page_acf( $slug, 'quote_lead', __( 'Fill out the form below, text us, or schedule a meeting for an instant quote — and see your instant pricing report.', 'advay-theme' ) );
+$quote_form_intro = advay_page_acf( $slug, 'quote_form_intro', '' );
 
 $reassurance_defaults = array(
 	array(
@@ -92,6 +93,9 @@ get_header();
 
 	<section class="quote-form-section" aria-label="<?php esc_attr_e( 'Instant quote calculator', 'advay-theme' ); ?>">
 		<div class="container quote-form-wrap">
+			<?php if ( '' !== trim( (string) $quote_form_intro ) ) : ?>
+				<p class="quote-form-intro"><?php echo esc_html( $quote_form_intro ); ?></p>
+			<?php endif; ?>
 			<div class="quote-form content-wrap">
 				<?php
 				if ( function_exists( 'gravity_form' ) ) {

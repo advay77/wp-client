@@ -265,7 +265,10 @@ $md_connect_heading = advay_page_acf( $slug, 'md_connect_heading', __( 'Let\'s T
 $md_connect_text   = advay_page_acf( $slug, 'md_connect_text', __( 'I\'m always open to meaningful conversations about business, partnerships, ideas, and impact.', 'advay-theme' ) );
 $md_connect_cta    = advay_page_acf( $slug, 'md_connect_cta', '' );
 $md_connect_cta_l  = advay_acf_link_title( $md_connect_cta, __( 'Start a conversation', 'advay-theme' ) );
-$md_connect_cta_u  = advay_acf_link_url( $md_connect_cta, advay_onboarding_url() );
+$md_connect_saved  = advay_acf_link_url( $md_connect_cta, '' );
+$md_connect_cta_u  = ( is_string( $md_connect_saved ) && false !== stripos( $md_connect_saved, 'calendly.com' ) )
+	? $md_connect_saved
+	: advay_book_call_url();
 
 get_header();
 ?>
@@ -518,7 +521,7 @@ get_header();
 				<div class="md-connect-copy">
 					<h2 id="md-connect-heading"><?php echo esc_html( $md_connect_heading ); ?></h2>
 					<p><?php echo esc_html( $md_connect_text ); ?></p>
-					<a class="md-btn md-btn-solid" href="<?php echo esc_url( $md_connect_cta_u ); ?>">
+					<a class="md-btn md-btn-solid" href="<?php echo esc_url( $md_connect_cta_u ); ?>" target="_blank" rel="noopener noreferrer">
 						<?php echo esc_html( $md_connect_cta_l ); ?>
 					</a>
 				</div>

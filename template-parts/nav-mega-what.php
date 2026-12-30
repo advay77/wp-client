@@ -92,8 +92,8 @@ $front = advay_acf_front_id();
 			<a href="<?php echo esc_url( advay_wwd_url( 'wwd_returns_url', advay_services_url( 'returns' ) ) ); ?>">
 				<span class="mega-dot" aria-hidden="true"></span>
 				<span>
-					<strong><?php echo esc_html( advay_get_acf( 'wwd_returns_title', __( 'Returns & Reverse Logistics', 'advay-theme' ), $front ) ); ?></strong>
-					<em><?php echo esc_html( advay_get_acf( 'wwd_returns_desc', __( 'Inspect, restock, or dispose', 'advay-theme' ), $front ) ); ?></em>
+					<strong><?php echo esc_html( advay_get_acf( 'wwd_returns_title', __( 'Returns, Removals & Reverse Logistics', 'advay-theme' ), $front ) ); ?></strong>
+					<em><?php echo esc_html( advay_get_acf( 'wwd_returns_desc', __( 'Inspect, restock, remove, or dispose', 'advay-theme' ), $front ) ); ?></em>
 				</span>
 			</a>
 		</div>

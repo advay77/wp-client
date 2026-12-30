@@ -64,6 +64,14 @@ function advay_marketing_pages_spec() {
 			'title'    => 'Get a Free Quote',
 			'template' => 'page-quote.php',
 		),
+		'amazon-fba-prep'    => array(
+			'title'    => 'Amazon FBA Prep',
+			'template' => 'page-amazon.php',
+		),
+		'walmart-wfs-prep'   => array(
+			'title'    => 'Walmart WFS Prep',
+			'template' => 'page-walmart.php',
+		),
 		'blog'               => array(
 			'title'    => 'Blog',
 			'template' => 'page-blog.php',

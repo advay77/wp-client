@@ -53,9 +53,21 @@ if ( count( $picked ) < 3 ) {
 	}
 }
 
+$front = advay_acf_front_id();
+$slot  = 0;
 foreach ( $picked as $post_obj ) {
-	$cats    = get_the_category( $post_obj->ID );
-	$thumb   = has_post_thumbnail( $post_obj->ID ) ? get_the_post_thumbnail_url( $post_obj->ID, 'large' ) : advay_blog_fallback_image( $post_obj->ID );
+	$slot++;
+	$cats = get_the_category( $post_obj->ID );
+
+	/*
+	 * Dropdown image is edited separately from the blog post cover.
+	 * If a "Blogs Menu" override image is set, use it here (this panel
+	 * only); otherwise fall back to the post's own featured image.
+	 */
+	$post_cover = has_post_thumbnail( $post_obj->ID ) ? get_the_post_thumbnail_url( $post_obj->ID, 'large' ) : advay_blog_fallback_image( $post_obj->ID );
+	$override   = advay_get_acf( 'blogs_menu_card_' . $slot . '_image', '', $front );
+	$thumb      = advay_acf_image_url( $override, $post_cover );
+
 	$cards[] = array(
 		'label' => ( $cats && ! is_wp_error( $cats ) ) ? $cats[0]->name : __( 'Article', 'advay-theme' ),
 		'title' => get_the_title( $post_obj->ID ),
@@ -80,7 +92,7 @@ $cards = array_slice( $cards, 0, 3 );
 					<em><?php echo esc_html( $card['label'] ); ?></em>
 					<strong><?php echo esc_html( $card['title'] ); ?></strong>
 					<span class="blog-more">
-						<?php esc_html_e( 'Read More', 'advay-theme' ); ?>
+						<?php echo esc_html( advay_label( 'label_read_more', __( 'Read More', 'advay-theme' ) ) ); ?>
 						<span aria-hidden="true">&rarr;</span>
 					</span>
 				</span>
@@ -88,7 +100,7 @@ $cards = array_slice( $cards, 0, 3 );
 		<?php endforeach; ?>
 		<a class="blog-card blog-card--all" href="<?php echo esc_url( $blog_url ); ?>">
 			<span class="blog-all-inner">
-				<strong><?php esc_html_e( 'View all blogs', 'advay-theme' ); ?></strong>
+				<strong><?php echo esc_html( advay_label( 'label_view_all_blogs', __( 'View all blogs', 'advay-theme' ) ) ); ?></strong>
 				<span class="blog-more" aria-hidden="true">&rarr;</span>
 			</span>
 		</a>

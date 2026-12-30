@@ -2,7 +2,7 @@
 Theme Name: Advay Theme
 Author: Advay
 Description: FBA / Walmart WFS prep center theme.
-Version: 2.48.0
+Version: 2.66.0
 Text Domain: advay-theme
 */
 
@@ -308,6 +308,14 @@ a:hover {
 	border-radius: 10px;
 	box-sizing: border-box;
 	flex-shrink: 0;
+}
+
+.header-partner:first-child {
+	width: 124px;
+	height: 48px;
+	padding: 0.3rem 0.45rem;
+	box-shadow: 0 6px 16px rgba(11, 18, 32, 0.16);
+	outline: 1.5px solid rgba(255, 255, 255, 0.35);
 }
 
 .header-partner img {
@@ -2064,6 +2072,10 @@ a:hover {
 	line-height: 1.5;
 	color: #fff;
 	max-width: 44ch;
+}
+
+.cs-text .ss-accent {
+	color: #7eb0ff;
 }
 
 .cs-author {
@@ -4690,6 +4702,39 @@ a:hover {
 		min-width: 0;
 	}
 
+	/* iPhone: aspect-ratio cards collapse to an empty bar after max-height:0. */
+	.primary-nav .has-mega.is-open .mega-stories {
+		display: block !important;
+		max-height: min(70dvh, 28rem) !important;
+		overflow-x: hidden !important;
+		overflow-y: auto !important;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.primary-nav .has-mega.is-open .mega-stories .stories-mega-cards {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		width: 100%;
+	}
+
+	.primary-nav .has-mega.is-open .mega-stories .st-card {
+		position: relative;
+		display: block !important;
+		width: 100%;
+		min-height: 9.5rem;
+		height: auto;
+		aspect-ratio: 3 / 4;
+	}
+
+	.primary-nav .has-mega.is-open .mega-stories .st-card img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+	}
+
 	/* Mega panels in mobile drawer — readable on blue */
 	.primary-nav .mega-panel,
 	.primary-nav .mega-what,
@@ -5184,7 +5229,13 @@ body.nav-open {
 
 	.epc-popup-visual {
 		min-height: auto;
-		padding: 2.6rem 3rem 0.85rem 1rem;
+		padding: 2.6rem 1.15rem 0.85rem;
+		text-align: center;
+		align-items: center;
+	}
+
+	.epc-popup-lanes {
+		justify-content: center;
 	}
 
 	.epc-popup-cartons {
@@ -5192,8 +5243,9 @@ body.nav-open {
 	}
 
 	.epc-popup-copy {
-		padding: 1.15rem 3rem 1.15rem 1rem;
+		padding: 1.15rem 1.15rem 1.25rem;
 		min-width: 0;
+		text-align: center;
 	}
 
 	.epc-popup-copy h2 {
@@ -5462,11 +5514,13 @@ body.nav-open {
 
 .pricing-cta,
 .pricing-cta {
-    display: flex;
+	display: flex;
+	flex-direction: column;
 	flex-wrap: wrap;
 	gap: 1rem;
 	align-items: center;
-    justify-content: space-between;
+	justify-content: center;
+	text-align: center;
 	margin-top: 1.5rem;
 	padding: 1.2rem 1.3rem;
 	background: #fff;
@@ -5476,7 +5530,9 @@ body.nav-open {
 
 .pricing-cta p {
 	margin: 0;
+	max-width: 28rem;
 	font-weight: 600;
+	text-align: center;
 }
 
 @media (max-width: 1024px) {
@@ -5542,6 +5598,55 @@ body.nav-open {
 .svc-hero-inner {
 	position: relative;
 	z-index: 1;
+}
+
+.svc-partner-badges {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: stretch;
+	gap: 0.75rem;
+	margin: 0 0 1.35rem;
+}
+
+.svc-partner-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55rem;
+	min-height: 3.25rem;
+	padding: 0.45rem 0.85rem;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 10px 28px rgba(7, 16, 32, 0.22);
+}
+
+.svc-partner-badge img {
+	display: block;
+	height: 36px;
+	width: auto;
+	max-width: 148px;
+	object-fit: contain;
+}
+
+.svc-partner-badge--amazon {
+	padding: 0.55rem 1.05rem;
+	min-height: 3.6rem;
+	outline: 2px solid rgba(255, 255, 255, 0.55);
+	box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+.svc-partner-badge--amazon img {
+	height: 42px;
+	max-width: 168px;
+}
+
+.svc-partner-badge--amazon strong {
+	font-size: 0.92rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: #0b1220;
+	white-space: nowrap;
 }
 
 .svc-pill {
@@ -6740,13 +6845,9 @@ a.ob-pill:hover {
 		}
 
 		.header-partners {
-			display: flex;
-			order: 2;
-			margin-left: 0;
-			margin-right: 0;
-			gap: 0.2rem;
-			flex-shrink: 1;
-			min-width: 0;
+			/* Phone: trust badges don't fit next to the logo + Quote + menu,
+			   so hide them here. They still show on tablet and desktop. */
+			display: none !important;
 		}
 
 		.header-partner {
@@ -7326,8 +7427,10 @@ a.ob-pill:hover {
 
 	.stories-grid--videos .story-media.is-tall {
 		aspect-ratio: 3 / 4;
-		min-height: 0;
-		max-height: 520px;
+		/* Real floor so the card never collapses to blank on older iOS
+		   Safari (where aspect-ratio may not size an empty video). */
+		min-height: 440px;
+		max-height: 560px;
 	}
 
 	.story-media.is-tall,
@@ -7595,7 +7698,13 @@ a.ob-pill:hover {
 
 	.epc-popup-visual {
 		min-height: auto;
-		padding: 2.6rem 3rem 0.85rem 1rem;
+		padding: 2.6rem 1.15rem 0.85rem;
+		text-align: center;
+		align-items: center;
+	}
+
+	.epc-popup-lanes {
+		justify-content: center;
 	}
 
 	.epc-popup-kicker {
@@ -7623,8 +7732,9 @@ a.ob-pill:hover {
 	}
 
 	.epc-popup-copy {
-		padding: 1.15rem 3rem 1.15rem 1rem;
+		padding: 1.15rem 1.15rem 1.25rem;
 		min-width: 0;
+		text-align: center;
 	}
 
 	.epc-popup-copy h2 {
@@ -10242,10 +10352,6 @@ body.page-managing-director {
 	background: var(--blue);
 }
 
-.contact-dock-item--whatsapp {
-	background: #25d366;
-}
-
 .contact-dock-bubble {
 	flex: 0 0 44px;
 	width: 44px;
@@ -10259,11 +10365,7 @@ body.page-managing-director {
 .contact-dock-item--whatsapp .contact-dock-bubble,
 .contact-dock-item--email .contact-dock-bubble,
 .contact-dock-item--meet .contact-dock-bubble {
-	background: rgba(0, 0, 0, 0.12);
-}
-
-.contact-dock-item--whatsapp .contact-dock-bubble {
-	background: #128c7e;
+	background: var(--blue-dark);
 }
 
 .contact-dock-label {
@@ -12762,6 +12864,284 @@ body.page-managing-director {
 	border-color: #fca5a5;
 }
 
+/* —— Amazon / Walmart standalone SEO pages —— */
+.mp-page {
+	background: #f4f6f9;
+	color: var(--ink);
+}
+
+.mp-hero {
+	padding: clamp(2.25rem, 5vw, 4rem) 0 2.25rem;
+	background: linear-gradient(180deg, #0b1f4a 0%, #123a8a 100%);
+	color: #fff;
+	text-align: center;
+}
+
+.mp-partner-badges {
+	display: flex;
+	justify-content: center;
+	margin: 0 0 1.25rem;
+}
+
+.mp-partner-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	min-height: 3.75rem;
+	padding: 0.55rem 1.1rem;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.mp-partner-badge.is-amazon {
+	outline: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.mp-partner-badge img {
+	display: block;
+	height: 42px;
+	width: auto;
+	max-width: 168px;
+	object-fit: contain;
+}
+
+.mp-partner-badge strong {
+	color: #0b1220;
+	font-size: clamp(0.88rem, 2.4vw, 1.05rem);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	text-align: left;
+}
+
+.mp-eyebrow {
+	margin: 0 0 0.55rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.mp-hero h1 {
+	margin: 0 auto 0.85rem;
+	max-width: 18ch;
+	font-size: clamp(1.85rem, 5vw, 3.1rem);
+	line-height: 1.1;
+	letter-spacing: -0.04em;
+}
+
+.mp-lead {
+	margin: 0 auto 1.35rem;
+	max-width: 40rem;
+	color: rgba(255, 255, 255, 0.84);
+	font-size: 1.02rem;
+	line-height: 1.55;
+}
+
+.mp-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.85rem;
+	align-items: center;
+}
+
+.mp-text-link {
+	color: #fff;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+.mp-problem,
+.mp-steps {
+	padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.mp-problem {
+	background: #fff;
+}
+
+.mp-problem h2,
+.mp-steps-head h2,
+.mp-cta h2 {
+	margin: 0 0 1rem;
+	font-size: clamp(1.45rem, 3vw, 2rem);
+	letter-spacing: -0.03em;
+}
+
+.mp-problem-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 0.85rem;
+}
+
+.mp-problem-list li {
+	padding: 1rem 1.1rem;
+	border-left: 3px solid var(--blue);
+	background: #f6f8fb;
+	border-radius: 0 12px 12px 0;
+	line-height: 1.55;
+	color: var(--muted);
+}
+
+.mp-guide {
+	padding: 0 0 0.25rem;
+}
+
+.mp-guide-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.15rem 1.25rem;
+	background: #fff;
+	border: 1px solid #d7e4ff;
+	border-radius: 16px;
+}
+
+.mp-guide-inner p {
+	margin: 0;
+	max-width: 36rem;
+	color: var(--muted);
+	line-height: 1.5;
+}
+
+.mp-guide-btn,
+.mp-cta .button-ghost {
+	border-color: rgba(0, 87, 255, 0.28);
+	color: var(--blue);
+	background: #fff;
+}
+
+.mp-guide-btn:hover,
+.mp-cta .button-ghost:hover {
+	background: rgba(0, 87, 255, 0.06);
+	border-color: var(--blue);
+}
+
+.mp-steps-head {
+	max-width: 42rem;
+	margin-bottom: 1.75rem;
+}
+
+.mp-steps-head p {
+	margin: 0;
+	color: var(--muted);
+	line-height: 1.55;
+}
+
+.mp-step-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 1.5rem;
+}
+
+.mp-step {
+	display: grid;
+	grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+	gap: 1.25rem;
+	padding: 1.15rem;
+	background: #fff;
+	border: 1px solid #e6e9ef;
+	border-radius: 18px;
+}
+
+.mp-step-media {
+	margin: 0;
+}
+
+.mp-step-media img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 12px;
+	background: #0b1220;
+}
+
+.mp-step-media figcaption {
+	margin-top: 0.4rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+.mp-step-num {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	color: var(--blue);
+}
+
+.mp-step-copy h3 {
+	margin: 0 0 0.55rem;
+	font-size: 1.15rem;
+	letter-spacing: -0.02em;
+}
+
+.mp-step-copy p {
+	margin: 0;
+	color: var(--muted);
+	line-height: 1.6;
+}
+
+.mp-cta {
+	padding: 3rem 0 4rem;
+	background: #fff;
+	border-top: 1px solid #e6e9ef;
+	text-align: center;
+}
+
+.mp-cta-inner {
+	max-width: 36rem;
+	margin-inline: auto;
+}
+
+.mp-cta p {
+	margin: 0 0 1.25rem;
+	color: var(--muted);
+	line-height: 1.55;
+}
+
+.mp-cta-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
+@media (max-width: 780px) {
+	.mp-step {
+		grid-template-columns: 1fr;
+	}
+
+	.mp-partner-badge {
+		flex-direction: column;
+		text-align: center;
+		padding: 0.75rem 1rem;
+	}
+
+	.mp-partner-badge strong {
+		text-align: center;
+	}
+
+	.mp-guide-inner {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.content-main .gform_wrapper input,
 	.content-main .gform_wrapper select,
@@ -12784,5 +13164,177 @@ body.page-managing-director {
 	#gform_wrapper_9 textarea,
 	#gform_wrapper_9 .gform_button {
 		transition: none;
+	}
+}
+
+/* ============================================================
+   Contact page (page-contact.php) — theme-native
+   ============================================================ */
+.contact-page { background: var(--bg); }
+
+.contact-hero {
+	background: #0c2340;
+	color: #fff;
+	padding: 4.5rem 0 5.5rem;
+	position: relative;
+	clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+}
+.contact-hero h1 {
+	font-size: clamp(2.4rem, 6vw, 4rem);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	margin: 0;
+	color: #fff;
+}
+.contact-hero-rule {
+	display: block;
+	width: 3.2rem;
+	height: 4px;
+	border-radius: 2px;
+	background: #e53935;
+	margin-top: 1rem;
+}
+
+.contact-body { padding: 0 0 4rem; margin-top: -2.5rem; position: relative; }
+.contact-eyebrow {
+	text-align: center;
+	color: #e53935;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	font-size: 0.8rem;
+	margin: 3rem 0 1.6rem;
+}
+
+.contact-grid {
+	display: grid;
+	grid-template-columns: 0.85fr 1.15fr;
+	gap: 1.5rem;
+	align-items: start;
+	max-width: 62rem;
+	margin: 0 auto;
+}
+
+.contact-info {
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 2rem 1.6rem;
+	box-shadow: 0 18px 40px rgba(6, 16, 24, 0.08);
+	display: flex;
+	flex-direction: column;
+	gap: 1.6rem;
+}
+.contact-info-row { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-info-ico {
+	flex: none;
+	width: 3rem;
+	height: 3rem;
+	border-radius: 50%;
+	background: #e53935;
+	display: grid;
+	place-content: center;
+}
+.contact-info-row strong {
+	display: block;
+	color: var(--blue);
+	font-size: 1.05rem;
+	margin-bottom: 0.2rem;
+}
+.contact-info-row p { margin: 0; color: var(--ink); font-size: 0.95rem; line-height: 1.5; }
+.contact-info-row a { color: var(--ink); text-decoration: none; }
+.contact-info-row a:hover { color: var(--blue); text-decoration: underline; }
+
+.contact-form-card {
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 2.2rem 2rem;
+	box-shadow: 0 18px 40px rgba(6, 16, 24, 0.08);
+}
+.contact-form-card h2 {
+	margin: 0 0 0.4rem;
+	font-size: 1.7rem;
+	font-weight: 800;
+	color: var(--ink);
+}
+.contact-form-sub { margin: 0 0 1.4rem; color: var(--muted); font-size: 0.95rem; }
+.contact-form-fallback { color: var(--muted); }
+.contact-form-fallback a { color: var(--blue); font-weight: 600; }
+
+/* Gravity Form styling inside the contact card */
+.contact-form-holder .gform_wrapper { margin: 0; }
+.contact-form-holder .gform_fields {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+}
+.contact-form-holder .gfield { margin: 0; }
+.contact-form-holder .gfield--width-full,
+.contact-form-holder .gfield.gfield--type-textarea,
+.contact-form-holder .gfield.gfield--type-email { grid-column: 1 / -1; }
+.contact-form-holder .gfield_label { font-size: 0.85rem; color: var(--ink); font-weight: 600; margin-bottom: 0.3rem; }
+.contact-form-holder input[type="text"],
+.contact-form-holder input[type="email"],
+.contact-form-holder input[type="tel"],
+.contact-form-holder textarea {
+	width: 100%;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	padding: 0.7rem 0.85rem;
+	font-size: 0.95rem;
+	font-family: inherit;
+	background: #fbfcfe;
+	box-sizing: border-box;
+}
+.contact-form-holder input:focus,
+.contact-form-holder textarea:focus {
+	outline: none;
+	border-color: var(--blue);
+	box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.12);
+}
+.contact-form-holder textarea { min-height: 120px; resize: vertical; }
+.contact-form-holder .gform_footer { grid-column: 1 / -1; margin: 1rem 0 0; padding: 0; }
+.contact-form-holder .gform_button,
+.contact-form-holder input[type="submit"] {
+	background: var(--blue);
+	color: #fff;
+	border: 0;
+	border-radius: 10px;
+	padding: 0.8rem 1.6rem;
+	font-weight: 700;
+	font-size: 0.95rem;
+	cursor: pointer;
+}
+.contact-form-holder .gform_button:hover,
+.contact-form-holder input[type="submit"]:hover { background: var(--blue-dark); }
+
+.contact-schedule {
+	max-width: 62rem;
+	margin: 2.5rem auto 0;
+	padding-top: 2rem;
+	border-top: 1px solid var(--line);
+	display: flex;
+	justify-content: center;
+}
+
+@media (max-width: 760px) {
+	.contact-grid { grid-template-columns: 1fr; }
+	.contact-form-holder .gform_fields { grid-template-columns: 1fr; }
+	.contact-hero { padding: 3.5rem 0 4.5rem; clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+}
+
+/* Testimonial video cards: centre each card in its column (the height cap
+   makes a card narrower than the column on phones). */
+@media (max-width: 1024px) {
+	.stories-grid--videos {
+		justify-items: center;
+	}
+
+	.stories-grid--videos .story-media.is-tall {
+		justify-self: center;
+		margin-inline: auto;
+		width: 100%;
+		max-width: 420px;
 	}
 }

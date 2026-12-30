@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elite Prep — Easy Editing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#EEF2F8;--surface:#fff;--surface-2:#F1F5FB;--line:#DCE3EF;--ink:#0F1621;--muted:#5A687D;
+  --accent:#0B57F0;--accent-soft:#E4ECFF;--navy:#0C2340;--good:#147A52;--good-soft:#DCF0E7;
+  --img:#A75A08;--img-soft:#FBEBD6;--link:#7A3BB8;--link-soft:#F1E7FB;--stop:#B4232A;--stop-soft:#FBE4E4;
+  --warn:#8A5A00;--warn-soft:#FFF4D6;
+  --shadow:0 1px 2px rgba(15,22,33,.06),0 10px 26px rgba(15,22,33,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B0F16;--surface:#151B26;--surface-2:#1B2331;--line:#29344A;--ink:#E9EEF6;--muted:#9AA8BD;
+  --accent:#6E9DFF;--accent-soft:#17233A;--navy:#0A1526;--good:#47C793;--good-soft:#102C22;
+  --img:#E0A045;--img-soft:#2E2213;--link:#C99CF0;--link-soft:#241733;--stop:#F0868B;--stop-soft:#2E1416;
+  --warn:#F2C35B;--warn-soft:#2E2610;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.45);
+}}
+:root[data-theme="dark"]{
+  --bg:#0B0F16;--surface:#151B26;--surface-2:#1B2331;--line:#29344A;--ink:#E9EEF6;--muted:#9AA8BD;
+  --accent:#6E9DFF;--accent-soft:#17233A;--navy:#0A1526;--good:#47C793;--good-soft:#102C22;
+  --img:#E0A045;--img-soft:#2E2213;--link:#C99CF0;--link-soft:#241733;--stop:#F0868B;--stop-soft:#2E1416;
+  --warn:#F2C35B;--warn-soft:#2E2610;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:58rem;margin:0 auto;padding:1.6rem 1rem 5rem}
+.eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(1.9rem,6vw,2.8rem);letter-spacing:-.015em;line-height:1.1;margin:.3rem 0 0}
+h2{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.5rem;margin:2.6rem 0 .3rem;display:flex;align-items:center;gap:.5rem}
+.lead{color:var(--muted);margin:.6rem 0 0;font-size:1.1rem;max-width:54ch}
+.sub{color:var(--muted);margin:0 0 1rem}
+.stats{margin:.8rem 0 0;font-size:.95rem;color:var(--muted)}.stats b{color:var(--ink)}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.jump a{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:.45rem .9rem;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.jump a:hover{border-color:var(--accent)}
+kbd,.mono{font-family:"Barlow Semi Condensed",sans-serif;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:.05em .45em;font-weight:700;font-size:.95em}
+a{color:var(--accent)}
+
+/* Card */
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:1.2rem 1.2rem 1.3rem}
+.card + .card{margin-top:.9rem}
+
+/* Big steps */
+.bigstep{display:grid;grid-template-columns:auto 1fr;gap:.9rem 1rem;align-items:start;padding:1rem 0;border-top:1px dashed var(--line)}
+.bigstep:first-child{border-top:0;padding-top:.2rem}
+.num{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--accent);color:#fff;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.25rem;display:grid;place-content:center;flex:none}
+.num.done{background:var(--good)}
+.stext{font-size:1.08rem;padding-top:.25rem}
+.stext b{color:var(--ink)}
+.stext small{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+.pic{grid-column:2;min-width:0}
+
+/* ---- Pretend WordPress screens (pictures) ---- */
+.mock{--m-bg:#f0f0f1;--m-ink:#1d2327;--m-side:#1d2327;--m-side-ink:#c3c4c7;--m-blue:#2271b1;
+  background:var(--m-bg);color:var(--m-ink);border-radius:12px;border:1px solid #c3c4c7;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13.5px;line-height:1.35;max-width:30rem}
+.mock .cap{background:#fff;border-bottom:1px solid #dcdcde;padding:.35rem .6rem;font-size:11.5px;color:#646970;display:flex;align-items:center;gap:.4rem}
+.mock .cap::before{content:"";width:8px;height:8px;border-radius:50%;background:#dcdcde;box-shadow:12px 0 0 #dcdcde,24px 0 0 #dcdcde;margin-right:26px}
+.m-top{background:#1d2327;color:#f0f0f1;display:flex;justify-content:space-between;align-items:center;padding:.45rem .7rem;font-size:12.5px;gap:.6rem}
+.m-top span{opacity:.85;white-space:nowrap}
+.m-side{background:var(--m-side);color:var(--m-side-ink);padding:.35rem 0;width:100%}
+.m-side div{padding:.42rem .8rem;display:flex;gap:.5rem;align-items:center}
+.hot{position:relative;outline:3px solid #ff9f1c;outline-offset:2px;border-radius:6px;animation:pulse 1.6s ease-in-out infinite}
+.m-side .hot{background:#2271b1;color:#fff;outline-offset:-3px;border-radius:0}
+.hot::after{content:"👆";position:absolute;right:-.2rem;bottom:-1.1rem;font-size:1.35rem;animation:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+@keyframes pulse{0%,100%{outline-color:#ff9f1c}50%{outline-color:rgba(255,159,28,.35)}}
+@media(prefers-reduced-motion:reduce){.hot{animation:none}*{transition:none!important}}
+.m-body{padding:.8rem}
+.m-h{font-size:17px;font-weight:400;margin:0 0 .6rem;color:#1d2327}
+.m-tabs{display:flex;flex-wrap:wrap;gap:.3rem;border-bottom:1px solid #c3c4c7;padding-bottom:.35rem}
+.m-tab{background:#f6f7f7;border:1px solid #dcdcde;padding:.3rem .5rem;font-size:12px;color:#50575e;white-space:nowrap}
+.m-tab.hot{background:#fff;color:#1d2327;font-weight:600}
+.m-field{background:#fff;border:1px solid #dcdcde;padding:.7rem;margin-top:.6rem}
+.m-label{font-weight:600;font-size:13px;margin-bottom:.35rem}
+.m-input{border:1px solid #8c8f94;border-radius:4px;background:#fff;padding:.4rem .5rem;min-height:2rem;color:#1d2327;font-size:13px;word-break:break-word}
+.m-input.empty{color:#8c8f94;font-style:italic}
+.m-img{display:flex;gap:.6rem;align-items:center}
+.m-thumb{width:5rem;height:3.4rem;border-radius:4px;background:linear-gradient(135deg,#9ec5fe,#1d4ed8);position:relative}
+.m-thumb::after{content:"🖼️";position:absolute;inset:0;display:grid;place-content:center;font-size:1.3rem}
+.m-btn{display:inline-block;background:var(--m-blue);color:#fff;border-radius:4px;padding:.45rem .9rem;font-weight:600;font-size:13px}
+.m-btn.ghost{background:#f6f7f7;color:var(--m-blue);border:1px solid var(--m-blue)}
+.m-link{color:#b32d2e;font-size:12.5px;text-decoration:underline}
+.m-pop{background:#fff;border:1px solid #c3c4c7;box-shadow:0 3px 12px rgba(0,0,0,.18);padding:.7rem;margin-top:.5rem;border-radius:4px}
+.m-pop .row{display:grid;grid-template-columns:5.2rem 1fr;gap:.4rem;align-items:center;margin-top:.35rem;font-size:12.5px}
+.m-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}
+.m-login{background:#fff;border:1px solid #c3c4c7;margin:.9rem auto;max-width:17rem;padding:.9rem}
+.m-login .lbl{font-size:12.5px;margin-top:.5rem}
+.m-login .box{border:1px solid #8c8f94;border-radius:4px;height:1.9rem;margin-top:.2rem;background:#fff}
+.m-site{background:#fff;padding:.8rem}
+.m-site .bar{height:.5rem;border-radius:4px;background:#e5e7eb;margin:.4rem 0}
+.m-site .hero{background:#0057ff;color:#fff;border-radius:8px;padding:.8rem;font-weight:700;font-size:15px}
+.m-list{padding:.3rem .8rem .8rem;background:#fff}
+.m-list div{padding:.45rem .4rem;border-bottom:1px solid #f0f0f1;color:#2271b1;font-weight:600}
+
+/* Finder */
+.searchbox{width:100%;border:2px solid var(--accent);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:1.15rem;padding:1rem 1.1rem;box-shadow:var(--shadow)}
+.searchbox:focus{outline:none;box-shadow:0 0 0 4px var(--accent-soft)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.6rem,1fr));gap:.7rem}
+.tile{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:1rem .8rem;cursor:pointer;text-align:center;box-shadow:var(--shadow);transition:transform .12s,border-color .12s;font:inherit;color:inherit}
+.tile:hover{transform:translateY(-2px);border-color:var(--accent)}
+.tile.active{border-color:var(--accent);background:var(--accent-soft)}
+.tile .emoji{font-size:1.9rem;line-height:1;display:block}
+.tile .tname{font-weight:600;margin-top:.4rem;font-size:1rem;display:block}
+.tile .tcount{font-size:.8rem;color:var(--muted);display:block;margin-top:.15rem}
+.panel{margin-top:.9rem;background:var(--surface);border:1.5px solid var(--accent);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.panel[hidden]{display:none}
+.panel-head{background:var(--accent-soft);padding:.9rem 1.2rem;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.panel-head a{font-family:"Barlow",sans-serif;font-size:.92rem;font-weight:600}
+.panel-body{padding:1rem 1.2rem 1.3rem}
+.part{border:1px solid var(--line);border-radius:12px;margin-top:.6rem;overflow:hidden;background:var(--surface)}
+.part > summary{padding:.8rem .95rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.6rem;list-style:none}
+.part > summary::-webkit-details-marker{display:none}
+.part > summary:hover{background:var(--surface-2)}
+.part-name{font-weight:700;font-size:1.05rem}
+.part-tab{font-size:.9rem;color:var(--muted)}
+.chev{color:var(--muted);transition:transform .2s;flex:none;font-size:1.1rem}
+.part[open] .chev{transform:rotate(90deg)}
+.part-body{padding:.1rem .8rem .9rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.2rem .2rem .5rem}
+.boxbtn{width:100%;display:flex;align-items:center;gap:.6rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font:inherit;font-size:1rem;color:var(--ink);margin-top:.4rem;cursor:pointer;text-align:left}
+.boxbtn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.boxbtn .go{margin-left:auto;color:var(--accent);font-weight:700;font-size:.9rem;white-space:nowrap}
+.boxbtn .lbl{min-width:0}
+.boxbtn .now{display:block;font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34ch}
+.tag{flex:none;font-family:"Barlow Semi Condensed",sans-serif;font-size:.7rem;font-weight:700;border-radius:5px;padding:.14rem .42rem;letter-spacing:.03em}
+.tag.t{background:var(--accent-soft);color:var(--accent)}.tag.i{background:var(--img-soft);color:var(--img)}.tag.l{background:var(--link-soft);color:var(--link)}
+.res-count{color:var(--muted);font-size:.95rem;margin:.6rem 2px 0}
+.res-empty{text-align:center;color:var(--muted);padding:2rem 1rem}
+
+/* Steps sheet (opens when a box is tapped) */
+.sheet-back{position:fixed;inset:0;background:rgba(8,12,20,.55);z-index:50;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:1rem .6rem 3rem}
+.sheet-back[hidden]{display:none}
+.sheet{background:var(--surface);border-radius:20px;max-width:44rem;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.sheet-head{background:var(--navy);color:#fff;padding:1.1rem 1.2rem;display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between}
+.sheet-head h3{margin:0;font-family:"Barlow Semi Condensed",sans-serif;font-size:1.4rem;line-height:1.15}
+.sheet-head p{margin:.25rem 0 0;color:#AEC0DE;font-size:.95rem}
+.close{flex:none;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;font:inherit;font-weight:700;padding:.45rem .8rem;cursor:pointer}
+.sheet-body{padding:.6rem 1.2rem 1.4rem}
+.note{border-radius:12px;padding:.75rem .9rem;margin-top:.8rem;font-size:.97rem}
+.note.good{background:var(--good-soft)}.note.good b:first-child{color:var(--good)}
+.note.warn{background:var(--warn-soft)}.note.warn b:first-child{color:var(--warn)}
+.note.stop{background:var(--stop-soft)}.note.stop b:first-child{color:var(--stop)}
+.quote{background:var(--surface-2);border-left:4px solid var(--accent);border-radius:8px;padding:.55rem .75rem;margin-top:.4rem;font-size:.97rem;word-break:break-word}
+
+/* Help */
+.faq details{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;margin-top:.6rem;box-shadow:var(--shadow)}
+.faq summary{padding:.9rem 1rem;cursor:pointer;font-weight:700;font-size:1.05rem}
+.faq details > div{padding:0 1rem 1rem}
+.faq ol{margin:.2rem 0 0;padding-left:1.3rem}.faq li{margin:.3rem 0}
+.stopbox{margin-top:2.2rem;padding:1.1rem 1.3rem;border-radius:16px;border:1.5px solid var(--stop);background:var(--stop-soft)}
+.stopbox h2{margin:0 0 .5rem;color:var(--stop);font-size:1.3rem}
+.stopbox li{margin:.3rem 0}
+.twocol{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.how h3{margin:0 0 .5rem;font-family:"Barlow Semi Condensed",sans-serif;font-size:1.25rem}
+.how ol{margin:.3rem 0 0;padding-left:1.25rem}.how li{margin:.35rem 0}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem}
+@media (max-width:560px){
+  .bigstep{grid-template-columns:auto 1fr}
+  .pic{grid-column:1 / -1}
+  .boxbtn .now{max-width:22ch}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Elite Prep Center · Website help</div>
+  <h1>Change your website, step by step</h1>
+  <p class="lead">No code. Tap the thing you want to change and follow the pictures. Every step is shown — you can't break anything by trying.</p>
+  <p class="stats" id="stats"></p>
+  <nav class="jump" aria-label="Jump to">
+    <a href="#login">1 · Log in</a>
+    <a href="#steps">2 · The 6 steps</a>
+    <a href="#find">3 · Find your box</a>
+    <a href="#how">How to change words, photos, links</a>
+    <a href="#help">Something went wrong?</a>
+  </nav>
+
+  <!-- 1. Login -->
+  <h2 id="login">🔑 First: log in</h2>
+  <p class="sub">Do this once each time you want to edit.</p>
+  <div class="card">
+    <div class="bigstep"><span class="num">1</span>
+      <div class="stext">On your computer, open this address: <b><a href="https://eliteprepcenter.com/wp-admin" target="_blank" rel="noopener">eliteprepcenter.com/wp-admin</a></b></div>
+    </div>
+    <div class="bigstep"><span class="num">2</span>
+      <div class="stext">Type your <b>username</b> and <b>password</b>, then click the blue <b>Log In</b> button.<small>Forgot your password? Click "Lost your password?" under the box.</small></div>
+      <div class="pic"><div class="mock"><div class="cap">eliteprepcenter.com/wp-admin</div>
+        <div class="m-login"><div class="lbl">Username or Email Address</div><div class="box"></div><div class="lbl">Password</div><div class="box"></div>
+        <div style="text-align:right;margin-top:.7rem"><span class="m-btn hot">Log In</span></div></div></div></div>
+    </div>
+    <div class="bigstep"><span class="num done">✓</span>
+      <div class="stext">You're in! You'll see a <b>black menu on the left</b>. That menu is where everything starts.</div>
+    </div>
+  </div>
+
+  <!-- 2. The six steps -->
+  <h2 id="steps">🪄 The 6 steps (works for almost everything)</h2>
+  <p class="sub">Learn these once. Every change on the website follows them.</p>
+  <div class="card" id="bigSteps"></div>
+
+  <!-- 3. Finder -->
+  <h2 id="find">🔎 Find the exact box to change</h2>
+  <p class="sub">Type a word you can see on the website — or pick a page below. Then <b>tap the box</b> to get your own steps.</p>
+  <input id="search" class="searchbox" type="search" placeholder="Type here…  e.g.  calendly,  phone,  our story photo" autocomplete="off" aria-label="Search for the part you want to change">
+  <div class="res-count" id="resCount" aria-live="polite"></div>
+  <div id="results"></div>
+
+  <div id="browse">
+    <h2 style="margin-top:1.6rem">📄 Or pick the page</h2>
+    <div class="tiles" id="pageTiles"></div>
+    <div class="panel" id="pagePanel" hidden><div class="panel-head" id="pagePanelHead"></div><div class="panel-body" id="pagePanelBody"></div></div>
+  </div>
+
+  <!-- How to -->
+  <h2 id="how">✋ How to change each kind of box</h2>
+  <p class="sub">Boxes come in 3 kinds. The little coloured label tells you which.</p>
+  <div class="twocol" id="howCards"></div>
+
+  <!-- Help -->
+  <h2 id="help">🆘 Something went wrong?</h2>
+  <div class="faq" id="faq"></div>
+
+  <div class="stopbox">
+    <h2>🚫 Please never touch these</h2>
+    <ul>
+      <li>Don't click <b>Edit with Elementor</b> — the website doesn't use it anymore.</li>
+      <li>Don't change a page's <b>permalink / slug</b> (its web address) — Google links would break.</li>
+      <li>Don't turn off plugins, switch the theme, or change <b>Rank Math</b> or <b>Settings → Reading</b>.</li>
+    </ul>
+  </div>
+
+  <footer>Guide for theme version 2.63.0 · Every box listed here is editable in WordPress.</footer>
+</div>
+
+<!-- Steps sheet -->
+<div class="sheet-back" id="sheetBack" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><div><h3 id="sheetTitle"></h3><p id="sheetSub"></p></div><button class="close" id="sheetClose" type="button">Close ✕</button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"page":"Homepage","emoji":"🏠","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Homepage ▸ Hero","fields":[{"l":"Hero heading (primary / Amazon tab)","t":"text"},{"l":"Hero description (primary / Amazon tab)","t":"text"},{"l":"Hero poster image","t":"image"},{"l":"Hero primary CTA","t":"link","d":"Get an Instant Quote"},{"l":"Hero secondary CTA","t":"link","d":"Learn more"}]},{"tab":"Homepage ▸ Partner intro","fields":[{"l":"Partner heading line 1","t":"text","d":"Get it right with Elite Prep Center."},{"l":"Partner heading line 2","t":"text","d":"Your partner in compliant, marketplace-ready fulfillment."}]},{"tab":"Homepage ▸ Hub section","fields":[{"l":"Who we are — kicker","t":"text","d":"Who are we"},{"l":"Who we are — heading","t":"text","d":"Three facts that define us."},{"l":"Who we are — description","t":"text","d":"A fulfillment partner built on experience, precision, and performance."},{"l":"What we do — kicker","t":"text","d":"What we do"},{"l":"What we do — heading","t":"text","d":"Every step from dock to fulfillment center."},{"l":"What we do — description","t":"text","d":"You send inventory; we return marketplace-ready shipments and a clear paper trail."},{"l":"How to get started — kicker","t":"text","d":"How to get started"},{"l":"How to get started — heading","t":"text","d":"Four steps. No mystery."},{"l":"How to get started — description","t":"text","d":"Getting started is simple. Share your SKUs, send us your inventory, and we'll handle the rest."}]},{"tab":"Homepage ▸ Client success","fields":[{"l":"Kicker","t":"text","d":"Client success"},{"l":"Heading line 1","t":"text","d":"Talk to a human who"},{"l":"Heading line 2 (accent)","t":"text","d":"knows your name."},{"l":"Paragraph 1","t":"text","d":"At most 3PLs, you are just a number. Handed off between reps who do not know you, re-explaining your business every time."},{"l":"Paragraph 2","t":"text","d":"Not here. You get a real, U.S.-based person who knows your account, with a direct line to the warehouse floor. Something is off? They get the right people on it, fast."},{"l":"Video cover image","t":"image"},{"l":"Portrait caption","t":"text","d":"Managing Director, Odi Ikpe"}]},{"tab":"Homepage ▸ Brands / case studies","fields":[{"l":"Brands section heading","t":"text","d":"Brands that said yes, and scaled through it"}]},{"tab":"Homepage ▸ Success stories intro","fields":[{"l":"Eyebrow","t":"text","d":"Success stories"},{"l":"Heading","t":"text","d":"Brands that grow with ElitePrep Center."}]},{"tab":"Homepage ▸ Bottom CTA","fields":[{"l":"CTA eyebrow","t":"text","d":"Intake"},{"l":"CTA heading","t":"text","d":"Send your next inbound to a warehouse that prep is built for."},{"l":"CTA description","t":"text","d":"Share SKU counts, marketplace, and timing. We will reply with capacity, pricing structure, and a receiving plan."},{"l":"CTA primary button","t":"link","d":"Email intake"},{"l":"Footer — Call the warehouse","t":"link","d":"Call the warehouse"}]},{"tab":"Homepage ▸ Hero channels","fields":[{"l":"Amazon FBA — tab label","t":"text"},{"l":"Amazon FBA — heading","t":"text"},{"l":"Amazon FBA — description","t":"text"},{"l":"Amazon FBA — video URL","t":"link"},{"l":"Walmart WFS — tab label","t":"text"},{"l":"Walmart WFS — heading","t":"text"},{"l":"Walmart WFS — description","t":"text"},{"l":"Walmart WFS — video URL","t":"link"},{"l":"TikTok Shop — tab label","t":"text"},{"l":"TikTok Shop — heading","t":"text"},{"l":"TikTok Shop — description","t":"text"},{"l":"TikTok Shop — video URL","t":"link"},{"l":"DTC Fulfillment — tab label","t":"text"},{"l":"DTC Fulfillment — heading","t":"text"},{"l":"DTC Fulfillment — description","t":"text"},{"l":"DTC Fulfillment — video URL","t":"link"}]},{"tab":"Homepage ▸ Hub details","fields":[{"l":"Fact 1 — stat","t":"text"},{"l":"Fact 1 — text","t":"text"},{"l":"Fact 2 — stat","t":"text"},{"l":"Fact 2 — text","t":"text"},{"l":"Fact 3 — stat","t":"text"},{"l":"Fact 3 — text","t":"text"},{"l":"Inbound step 1 — label","t":"text"},{"l":"Inbound step 1 — text","t":"text"},{"l":"Inbound step 2 — label","t":"text"},{"l":"Inbound step 2 — text","t":"text"},{"l":"Inbound step 3 — label","t":"text"},{"l":"Inbound step 3 — text","t":"text"},{"l":"Outbound step 1 — label","t":"text"},{"l":"Outbound step 1 — text","t":"text"},{"l":"Outbound step 2 — label","t":"text"},{"l":"Outbound step 2 — text","t":"text"},{"l":"Outbound step 3 — label","t":"text"},{"l":"Outbound step 3 — text","t":"text"},{"l":"Onboarding step 1 — title","t":"text"},{"l":"Onboarding step 1 — text","t":"text"},{"l":"Onboarding step 2 — title","t":"text"},{"l":"Onboarding step 2 — text","t":"text"},{"l":"Onboarding step 3 — title","t":"text"},{"l":"Onboarding step 3 — text","t":"text"},{"l":"Onboarding step 4 — title","t":"text"},{"l":"Onboarding step 4 — text","t":"text"},{"l":"Hub CTA — Who we are","t":"text","d":"Know more about us"},{"l":"Hub CTA — What we do","t":"text","d":"Explore what we do"},{"l":"Hub CTA — How to start","t":"text","d":"Start your onboarding"}]},{"tab":"Homepage ▸ Fit check","fields":[{"l":"Fit — eyebrow","t":"text","d":"Who we support"},{"l":"Fit — heading line 1","t":"text","d":"Not every brand is a fit."},{"l":"Fit — heading accent","t":"text","d":"Are you?"},{"l":"Fit — lead","t":"text","d":"You're probably a fit if these sound like you."},{"l":"Niche 1 — tag","t":"text"},{"l":"Niche 1 — title","t":"text"},{"l":"Niche 1 — copy","t":"text"},{"l":"Niche 1 — image","t":"image"},{"l":"Niche 2 — tag","t":"text"},{"l":"Niche 2 — title","t":"text"},{"l":"Niche 2 — copy","t":"text"},{"l":"Niche 2 — image","t":"image"},{"l":"Niche 3 — tag","t":"text"},{"l":"Niche 3 — title","t":"text"},{"l":"Niche 3 — copy","t":"text"},{"l":"Niche 3 — image","t":"image"},{"l":"Spec 1 — tag","t":"text"},{"l":"Spec 1 — title","t":"text"},{"l":"Spec 1 — copy","t":"text"},{"l":"Spec 1 — image","t":"image"},{"l":"Spec 2 — tag","t":"text"},{"l":"Spec 2 — title","t":"text"},{"l":"Spec 2 — copy","t":"text"},{"l":"Spec 2 — image","t":"image"},{"l":"Fit CTA button","t":"link","d":"Get a custom quote"}]},{"tab":"Homepage ▸ Founder portraits","fields":[{"l":"Portrait 1 — image","t":"image"},{"l":"Portrait 1 — caption","t":"text"},{"l":"Portrait 2 — image","t":"image"},{"l":"Portrait 2 — caption","t":"text"},{"l":"Portrait 3 — image","t":"image"},{"l":"Portrait 3 — caption","t":"text"},{"l":"Portrait 4 — image","t":"image"},{"l":"Portrait 4 — caption","t":"text"}]},{"tab":"Homepage ▸ Logo slider","fields":[{"l":"Logo 1 — name","t":"text"},{"l":"Logo 1 — image","t":"image"},{"l":"Logo 2 — name","t":"text"},{"l":"Logo 2 — image","t":"image"},{"l":"Logo 3 — name","t":"text"},{"l":"Logo 3 — image","t":"image"},{"l":"Logo 4 — name","t":"text"},{"l":"Logo 4 — image","t":"image"},{"l":"Logo 5 — name","t":"text"},{"l":"Logo 5 — image","t":"image"}]},{"tab":"Homepage ▸ Brand case panels","fields":[{"l":"See all case studies — label","t":"text","d":"See All Case Studies"},{"l":"Brand 1 — tab name","t":"text"},{"l":"Brand 1 — logo","t":"image"},{"l":"Brand 1 — quote","t":"text"},{"l":"Brand 1 — author","t":"text"},{"l":"Brand 1 — role","t":"text"},{"l":"Brand 1 — stat 1 value","t":"text"},{"l":"Brand 1 — stat 1 label","t":"text"},{"l":"Brand 1 — stat 2 value","t":"text"},{"l":"Brand 1 — stat 2 label","t":"text"},{"l":"Brand 2 — tab name","t":"text"},{"l":"Brand 2 — logo","t":"image"},{"l":"Brand 2 — quote","t":"text"},{"l":"Brand 2 — author","t":"text"},{"l":"Brand 2 — role","t":"text"},{"l":"Brand 2 — stat 1 value","t":"text"},{"l":"Brand 2 — stat 1 label","t":"text"},{"l":"Brand 2 — stat 2 value","t":"text"},{"l":"Brand 2 — stat 2 label","t":"text"},{"l":"Brand 3 — tab name","t":"text"},{"l":"Brand 3 — logo","t":"image"},{"l":"Brand 3 — quote","t":"text"},{"l":"Brand 3 — author","t":"text"},{"l":"Brand 3 — role","t":"text"},{"l":"Brand 3 — stat 1 value","t":"text"},{"l":"Brand 3 — stat 1 label","t":"text"},{"l":"Brand 3 — stat 2 value","t":"text"},{"l":"Brand 3 — stat 2 label","t":"text"},{"l":"Brand 4 — tab name","t":"text"},{"l":"Brand 4 — logo","t":"image"},{"l":"Brand 4 — quote","t":"text"},{"l":"Brand 4 — author","t":"text"},{"l":"Brand 4 — role","t":"text"},{"l":"Brand 4 — stat 1 value","t":"text"},{"l":"Brand 4 — stat 1 label","t":"text"},{"l":"Brand 4 — stat 2 value","t":"text"},{"l":"Brand 4 — stat 2 label","t":"text"}]},{"tab":"Homepage ▸ Map intro","fields":[{"l":"Map — eyebrow","t":"text","d":"Coverage"},{"l":"Map — heading","t":"text","d":"Strategically Located"},{"l":"Map — lead","t":"text","d":"One Franklinville hub. Three marketplace doors. Same-day lanes into Amazon, Walmart, and TikTok Shop."},{"l":"Map banner — title","t":"text","d":"ELITE PREP CENTER (EPC)"},{"l":"Map banner — address","t":"text","d":"1736 Dutch Mill Road, Franklinville, NJ 08322"},{"l":"Map — onboarding button label","t":"text","d":"One-click onboarding"},{"l":"Amazon hub — name","t":"text"},{"l":"Amazon hub — address","t":"text"},{"l":"Amazon hub — miles","t":"text"},{"l":"Amazon hub — drive time","t":"text"},{"l":"Amazon hub — market label","t":"text"},{"l":"Amazon hub — meta line","t":"text"},{"l":"Amazon hub — detail photo","t":"image"},{"l":"Walmart hub — name","t":"text"},{"l":"Walmart hub — address","t":"text"},{"l":"Walmart hub — miles","t":"text"},{"l":"Walmart hub — drive time","t":"text"},{"l":"Walmart hub — market label","t":"text"},{"l":"Walmart hub — meta line","t":"text"},{"l":"Walmart hub — detail photo","t":"image"},{"l":"TikTok hub — name","t":"text"},{"l":"TikTok hub — address","t":"text"},{"l":"TikTok hub — miles","t":"text"},{"l":"TikTok hub — drive time","t":"text"},{"l":"TikTok hub — market label","t":"text"},{"l":"TikTok hub — meta line","t":"text"},{"l":"TikTok hub — detail photo","t":"image"}]},{"tab":"Homepage ▸ Fit tabs / brands link","fields":[{"l":"Fit tab — Niche","t":"text","d":"Niche"},{"l":"Fit tab — Specification","t":"text","d":"Specification"},{"l":"Brands — Read Case Study label","t":"text","d":"Read Case Study"}]},{"tab":"Homepage ▸ Welcome popup","fields":[{"l":"Popup — kicker","t":"text","d":"Walmart-approved · Amazon-ready"},{"l":"Popup — visual title","t":"text","d":"Your inventory shouldn't wait."},{"l":"Popup — heading","t":"text","d":"Prep that ships on time, every time."},{"l":"Popup — copy","t":"text","d":"One flat rate. No hidden fees. No minimums. Compliant, accurate, and out the door in 24-48 hours."},{"l":"Popup lane 1","t":"text","d":"Amazon FBA"},{"l":"Popup lane 2","t":"text","d":"Walmart WFS"},{"l":"Popup lane 3","t":"text","d":"TikTok Shop"},{"l":"Popup — primary CTA","t":"link","d":"Get a Free Quote"},{"l":"Popup — secondary CTA","t":"link","d":"Book a Call with Odi"},{"l":"Popup — image","t":"image"}]},{"tab":"Homepage ▸ Pills & success CTAs","fields":[{"l":"Partner pill 1 label","t":"text","d":"What we do"},{"l":"Partner pill 2 label","t":"text","d":"Who we support"},{"l":"Partner pill 3 label","t":"text","d":"Success stories"},{"l":"Client success — primary CTA","t":"link","d":"Book a call with our MD"},{"l":"Client success — secondary CTA","t":"link","d":"Know more about our Managing Director"}]},{"tab":"Homepage ▸ Testimonial video 1 (Docamax)","fields":[{"l":"Label chip (top-left of the video)","t":"text","d":"Docamax"},{"l":"Quote (no need to type the “ ” marks)","t":"text","d":"As a six-digit revenue seller, Elite Prep keeps our Amazon prep moving — compliant labels, fast turnarounds, no drama."},{"l":"Name / role under the quote","t":"text","d":"Six-digit revenue seller"},{"l":"Video URL (MP4)","t":"link"},{"l":"Video cover image (shows before it plays)","t":"image"}]},{"tab":"Homepage ▸ Testimonial video 2 (Ajayi Popcorn)","fields":[{"l":"Label chip (top-left of the video)","t":"text"},{"l":"Quote (no need to type the “ ” marks)","t":"text"},{"l":"Name / role under the quote","t":"text"},{"l":"Video URL (MP4)","t":"link"},{"l":"Video cover image (shows before it plays)","t":"image"}]},{"tab":"Homepage ▸ Testimonial video 3 (Daka Vitamins)","fields":[{"l":"Label chip (top-left of the video)","t":"text"},{"l":"Quote (no need to type the “ ” marks)","t":"text"},{"l":"Name / role under the quote","t":"text"},{"l":"Video URL (MP4)","t":"link"},{"l":"Video cover image (shows before it plays)","t":"image"}]}],"url":"/","pageLabel":"Homepage"},{"page":"Phone / Email / WhatsApp / Calendly","emoji":"📞","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Phone / Email / WhatsApp / Calendly","fields":[{"l":"Phone display label","t":"text"},{"l":"Phone dial URL","t":"text"},{"l":"Email display label","t":"text"},{"l":"Email mailto URL","t":"text"},{"l":"Intake email mailto URL","t":"text"},{"l":"Intake phone tel URL","t":"text"},{"l":"Calendly / booking URL","t":"link"},{"l":"WhatsApp URL","t":"link"},{"l":"Dock email CTA label","t":"text"},{"l":"Dock booking CTA label","t":"text"}]}],"url":"/","pageLabel":"Any page (bottom of the screen)"},{"page":"Header, Footer & Menu","emoji":"🧭","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Header / Footer ▸ Header CTAs","fields":[{"l":"Header primary CTA","t":"link","d":"Get an Instant Quote"},{"l":"Header secondary CTA","t":"link","d":"Contact us"}]},{"tab":"Header / Footer ▸ Footer","fields":[{"l":"Footer CTA button","t":"link","d":"Book a call with our MD"},{"l":"Footer tagline","t":"text"},{"l":"Footer contact note","t":"text"}]},{"tab":"Header / Footer ▸ Company mega cards","fields":[{"l":"Company card 1 title","t":"text"},{"l":"Company card 1 description","t":"text"},{"l":"Company card 1 image","t":"image"},{"l":"Company card 2 title","t":"text"},{"l":"Company card 2 description","t":"text"},{"l":"Company card 2 image","t":"image"}]},{"tab":"Header / Footer ▸ What we do menu","fields":[{"l":"[Column] Platforms — title","t":"text","d":"Platforms"},{"l":"[Column] Platforms — description","t":"text","d":"Win on every marketplace"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"Amazon Ful. Services — title","t":"text","d":"Amazon Ful. Services"},{"l":"Amazon Ful. Services — description","t":"text","d":"FBA prep and inbound to Amazon FC"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"Walmart Ful. Services — title","t":"text","d":"Walmart Ful. Services"},{"l":"Walmart Ful. Services — description","t":"text","d":"WFS-ready labeling and cartons"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"TikTok Shop Fulfilment — title","t":"text","d":"TikTok Shop Fulfilment"},{"l":"TikTok Shop Fulfilment — description","t":"text","d":"FBT prep for TikTok Shop"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"DTC Fulfilment — title","t":"text","d":"DTC Fulfilment"},{"l":"DTC Fulfilment — description","t":"text","d":"Ship direct, stress-free"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"[Column] Services — title","t":"text","d":"Services"},{"l":"[Column] Services — description","t":"text","d":"Save on ops costs and sell more"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"Receiving & Inspection — title","t":"text","d":"Receiving & Inspection"},{"l":"Receiving & Inspection — description","t":"text","d":"Count, photo, and flag exceptions"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"Labeling & Prep — title","t":"text","d":"Labeling & Prep"},{"l":"Labeling & Prep — description","t":"text","d":"FNSKU, GTIN, polybag, and dunnage"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"Packaging, Kitting, Rework — title","t":"text","d":"Packaging, Kitting, Rework"},{"l":"Packaging, Kitting, Rework — description","t":"text","d":"Bundles, inserts, and carton rebuilds"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"Outbound & Shipping — title","t":"text","d":"Outbound & Shipping"},{"l":"Outbound & Shipping — description","t":"text","d":"Pallet, LTL, and parcel to FC"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"Returns & Reverse Logistics — title","t":"text","d":"Returns, Removals & Reverse Logistics"},{"l":"Returns & Reverse Logistics — description","t":"text","d":"Inspect, restock, remove, or dispose"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"[Column] Get started — title","t":"text","d":"Get started"},{"l":"[Column] Get started — description","t":"text","d":"Onboard in one conversation"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"Pricing — title","t":"text","d":"Pricing"},{"l":"Pricing — description","t":"text","d":"Published prep rates"},{"l":"→ link (leave empty for default)","t":"link"},{"l":"One-click Onboarding — title","t":"text","d":"One-click Onboarding"},{"l":"One-click Onboarding — description","t":"text","d":"Share SKUs and a receiving window"},{"l":"→ link (leave empty for default)","t":"link"}]},{"tab":"Footer ▸ Columns & links","fields":[{"l":"Column heading — 'Explore'","t":"text","d":"Explore"},{"l":"Explore — 'What we do'","t":"text","d":"What we do"},{"l":"Explore — 'Success stories'","t":"text","d":"Success stories"},{"l":"Explore — 'Learn'","t":"text","d":"Learn"},{"l":"Explore — 'Get an Instant Quote'","t":"text","d":"Get an Instant Quote"},{"l":"Explore — 'Contact'","t":"text","d":"Contact"},{"l":"Explore — 'Company'","t":"text","d":"Company"},{"l":"Column heading — 'Services'","t":"text","d":"Services"},{"l":"Services — 'Amazon FBA prep'","t":"text","d":"Amazon FBA prep"},{"l":"Services — 'Walmart WFS prep'","t":"text","d":"Walmart WFS prep"},{"l":"Services — 'TikTok Shop prep'","t":"text","d":"TikTok Shop prep"},{"l":"Services — 'Receiving, labeling & forwarding'","t":"text","d":"Receiving, labeling & forwarding"},{"l":"Column heading — 'Company'","t":"text","d":"Company"},{"l":"Company — 'Pricing'","t":"text","d":"Pricing"},{"l":"Company — 'Onboarding'","t":"text","d":"Onboarding"},{"l":"Company — 'How it works'","t":"text","d":"How it works"},{"l":"Company — 'Success stories'","t":"text","d":"Success stories"},{"l":"Company — 'Contact'","t":"text","d":"Contact"},{"l":"Column heading — 'Contact'","t":"text","d":"Contact"},{"l":"Bottom line — 'All rights reserved.'","t":"text","d":"All rights reserved."},{"l":"Bottom line — 'Amazon FBA · Walmart WFS · TikTok Shop'","t":"text","d":"Amazon FBA · Walmart WFS · TikTok Shop"}]}],"url":"/","pageLabel":"Top and bottom of every page"},{"page":"Services page","emoji":"🛠️","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Services ▸ Hero","fields":[{"l":"Hero pill","t":"text","d":"Elite Prep for marketplace prep"},{"l":"Hero heading","t":"text","d":"Get more inventory into Amazon, Walmart, TikTok, and DTC."},{"l":"Hero description","t":"text","d":"Receiving, labeling, kitting, and forwarding from Franklinville — built for FBA, WFS, TikTok Shop, and DTC, not a generic 3PL floor."},{"l":"Hero button label","t":"text","d":"Get a custom quote"},{"l":"Hero \"see how\" link text","t":"text","d":"See how it works"}]},{"tab":"Services ▸ Why section","fields":[{"l":"Heading","t":"text","d":"Why brands pick ElitePrep."},{"l":"Intro","t":"text","d":"One warehouse, named owners, and lanes into the marketplaces that actually move units — plus DTC."},{"l":"Card 1 — title","t":"text","d":"Receiving that matches the ASN"},{"l":"Card 1 — description","t":"text","d":"Carton counts, photos, and exception flags before anything hits a prep station."},{"l":"Card 2 — title","t":"text","d":"Labels built for FBA and WFS"},{"l":"Card 2 — description","t":"text","d":"FNSKU, GTIN, polybag, and dunnage to current inbound rules — not last year’s checklist."},{"l":"Card 3 — title","t":"text","d":"Kitting without the scramble"},{"l":"Card 3 — description","t":"text","d":"Bundles, inserts, and carton rebuilds when retail or TikTok needs a different pack-out."},{"l":"Card 4 — title","t":"text","d":"A human who knows the account"},{"l":"Card 4 — description","t":"text","d":"You get a U.S.-based owner with a line to the floor, not a rotating ticket queue."}]},{"tab":"Services ▸ Market section","fields":[{"l":"Heading","t":"text","d":"Still forwarding from a spare room?"},{"l":"Photo 1","t":"image"},{"l":"Photo 1 caption","t":"text","d":"Named ops owner, not a ticket bot."},{"l":"Photo 2","t":"image"},{"l":"Photo 2 caption","t":"text","d":"Franklinville dock, 17 miles from Amazon."},{"l":"Benefit 1","t":"text","d":"Minutes from Amazon, Walmart, and TikTok fulfillment — not a cross-country hop."},{"l":"Benefit 2","t":"text","d":"Prep specs that change with FBA, WFS, FBT, and DTC — not a one-label-fits-all station."},{"l":"Benefit 3","t":"text","d":"Photos and counts on every exception so chargebacks do not become a surprise."},{"l":"Benefit 4","t":"text","d":"Month-to-month or a longer lane — you pick the terms."},{"l":"Sub-CTA text","t":"text","d":"Ready to send the next inbound?"},{"l":"Sub-CTA button label","t":"text","d":"Book a receiving window"}]},{"tab":"Services ▸ Steps section","fields":[{"l":"Heading","t":"text","d":"Prep with ElitePrep. It is simple."},{"l":"Onboarding button label","t":"text","d":"One-click onboarding"},{"l":"Step 1 — heading","t":"text","d":"First, ship inbound"},{"l":"Step 1 — description","t":"text","d":"Send cartons or a container to Franklinville. We check in against your list and flag misses the same day."},{"l":"Step 1 — image","t":"image"},{"l":"Step 2 — heading","t":"text","d":"Then, we prep to spec"},{"l":"Step 2 — description","t":"text","d":"Label, bag, kit, and rebuild cartons for Amazon, Walmart, TikTok, or DTC — including returns that need a second pass."},{"l":"Step 2 — image","t":"image"},{"l":"Step 3 — heading","t":"text","d":"Finally, we forward"},{"l":"Step 3 — description","t":"text","d":"Pallets and parcels leave for the FC with tracking. You stay in stock without running the warehouse."},{"l":"Step 3 — image","t":"image"}]},{"tab":"Services ▸ Final CTA","fields":[{"l":"Heading","t":"text","d":"Send the next inbound. No long-term lock required."},{"l":"Button label","t":"text","d":"Get a custom quote"}]},{"tab":"Services ▸ Platform tiles","fields":[{"l":"Amazon tile — label","t":"text","d":"Amazon FBA prep"},{"l":"Walmart tile — label","t":"text","d":"Walmart WFS prep"},{"l":"TikTok tile — label","t":"text","d":"Learn more"},{"l":"DTC tile — name","t":"text","d":"DTC"},{"l":"DTC tile — label","t":"text","d":"Learn more"}]}],"url":"/services/","pageLabel":"Services page"},{"page":"Receiving page","emoji":"📦","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Receiving ▸ Intro","fields":[{"l":"Eyebrow","t":"text","d":"What we do"},{"l":"Heading","t":"text","d":"How your inventory moves through Elite Prep Center"},{"l":"Description","t":"text","d":"One warehouse, five stages. Scroll down — the journey moves left to right through the warehouse."},{"l":"Scroll hint","t":"text","d":"Scroll to move through the warehouse"},{"l":"Intro video URL","t":"link"}]},{"tab":"Receiving ▸ Stations","fields":[{"l":"Station 1 — label","t":"text"},{"l":"Station 1 — title","t":"text"},{"l":"Station 1 — description","t":"text"},{"l":"Station 2 — label","t":"text"},{"l":"Station 2 — title","t":"text"},{"l":"Station 2 — description","t":"text"},{"l":"Station 3 — label","t":"text"},{"l":"Station 3 — title","t":"text"},{"l":"Station 3 — description","t":"text"},{"l":"Station 4 — label","t":"text"},{"l":"Station 4 — title","t":"text"},{"l":"Station 4 — description","t":"text"},{"l":"Station 5 — label","t":"text"},{"l":"Station 5 — title","t":"text"},{"l":"Station 5 — description","t":"text"}]},{"tab":"Receiving ▸ CTA","fields":[{"l":"CTA heading","t":"text","d":"Ready to send your next inbound?"},{"l":"CTA copy","t":"text","d":"Share SKU counts, marketplace, and timing — we'll reply with capacity and a receiving plan."},{"l":"Primary CTA","t":"link","d":"Talk to ElitePrep"},{"l":"Secondary CTA","t":"link"}]}],"url":"/receiving/","pageLabel":"Receiving page"},{"page":"Onboarding page","emoji":"🚀","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Onboarding ▸ Hero","fields":[{"l":"Eyebrow","t":"text","d":"How it works"},{"l":"Heading","t":"text","d":"From first call to first shipment"},{"l":"Lead","t":"text","d":"Four steps, start to finish. No guesswork about what happens next — every brand moves through the same track, from alignment to receiving."}]},{"tab":"Onboarding ▸ Steps","fields":[{"l":"Step 1 — short label","t":"text"},{"l":"Step 1 — title","t":"text"},{"l":"Step 1 — description","t":"text"},{"l":"Step 1 — drawer label","t":"text"},{"l":"Step 1 — drawer item 1","t":"text"},{"l":"Step 1 — drawer item 2","t":"text"},{"l":"Step 1 — drawer item 3","t":"text"},{"l":"Step 2 — short label","t":"text"},{"l":"Step 2 — title","t":"text"},{"l":"Step 2 — description","t":"text"},{"l":"Step 2 — drawer label","t":"text"},{"l":"Step 2 — drawer item 1","t":"text"},{"l":"Step 2 — drawer item 2","t":"text"},{"l":"Step 2 — drawer item 3","t":"text"},{"l":"Step 3 — short label","t":"text"},{"l":"Step 3 — title","t":"text"},{"l":"Step 3 — description","t":"text"},{"l":"Step 3 — drawer label","t":"text"},{"l":"Step 3 — drawer item 1","t":"text"},{"l":"Step 3 — drawer item 2","t":"text"},{"l":"Step 3 — drawer item 3","t":"text"},{"l":"Step 4 — short label","t":"text"},{"l":"Step 4 — title","t":"text"},{"l":"Step 4 — description","t":"text"},{"l":"Step 4 — drawer label","t":"text"},{"l":"Step 4 — drawer item 1","t":"text"},{"l":"Step 4 — drawer item 2","t":"text"},{"l":"Step 4 — drawer item 3","t":"text"}]},{"tab":"Onboarding ▸ Step 1 contact pills","fields":[{"l":"Email pill label","t":"text","d":"Email"},{"l":"WhatsApp pill label","t":"text"},{"l":"Form pill label","t":"text","d":"Fill a form"},{"l":"Book MD pill label","t":"text","d":"Book a meeting with the MD"}]},{"tab":"Onboarding ▸ Steps 2–4 pills","fields":[{"l":"Step 2 — pill 1 label","t":"text"},{"l":"Step 2 — pill 2 label","t":"text"},{"l":"Step 3 — pill 1 label","t":"text"},{"l":"Step 4 — pill 1 label","t":"text"}]},{"tab":"Onboarding ▸ Final CTA","fields":[{"l":"Final heading","t":"text","d":"Ready to start?"},{"l":"Final copy","t":"text","d":"Tell us what you ship. You'll get a straight answer — a custom quote if we're a fit, a referral if we're not."},{"l":"Primary CTA","t":"link","d":"Get a custom quote"},{"l":"Secondary CTA","t":"link"}]}],"url":"/onboarding/","pageLabel":"Onboarding page"},{"page":"Pricing page","emoji":"💲","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Pricing ▸ Hero highlights","fields":[{"l":"Highlight 1 value","t":"text"},{"l":"Highlight 1 eyebrow","t":"text"},{"l":"Highlight 1 note","t":"text"},{"l":"Highlight 2 value","t":"text"},{"l":"Highlight 2 eyebrow","t":"text"},{"l":"Highlight 2 note","t":"text"},{"l":"Highlight 3 value","t":"text"},{"l":"Highlight 3 eyebrow","t":"text"},{"l":"Highlight 3 note","t":"text"},{"l":"Highlight 4 value","t":"text"},{"l":"Highlight 4 eyebrow","t":"text"},{"l":"Highlight 4 note","t":"text"}]},{"tab":"Pricing ▸ Hero & labels","fields":[{"l":"Hero eyebrow","t":"text"},{"l":"Hero heading (H1)","t":"text"},{"l":"Hero description","t":"text"},{"l":"Section heading — Prep","t":"text"},{"l":"Section heading — Inbound","t":"text"},{"l":"Section heading — Storage","t":"text"},{"l":"Section heading — Outbound","t":"text"},{"l":"Section heading — Labor & extras","t":"text"},{"l":"No-results message","t":"text"},{"l":"Bottom CTA — text","t":"text"},{"l":"Bottom CTA — button label","t":"text"}]}],"url":"/pricing/","pageLabel":"Pricing page"},{"page":"Quote page","emoji":"📝","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Quote ▸ Hero","fields":[{"l":"Eyebrow","t":"text","d":"Get started"},{"l":"Heading (H1)","t":"text","d":"Get an Instant Quote"},{"l":"Supporting line","t":"text","d":"Fill out the form below, text us, or schedule a meeting for an instant quote — and see your instant pricing report."}]},{"tab":"Quote ▸ Reassurance points","fields":[{"l":"Point 1 — headline","t":"text"},{"l":"Point 1 — label","t":"text"},{"l":"Point 1 — note","t":"text"},{"l":"Point 2 — headline","t":"text"},{"l":"Point 2 — label","t":"text"},{"l":"Point 2 — note","t":"text"},{"l":"Point 3 — headline","t":"text"},{"l":"Point 3 — label","t":"text"},{"l":"Point 3 — note","t":"text"}]},{"tab":"Quote ▸ Form","fields":[{"l":"Form intro line","t":"text"}]},{"tab":"Quote ▸ Talk instead","fields":[{"l":"Alternate path heading","t":"text","d":"Prefer to talk?"},{"l":"Alternate path lead","t":"text","d":"WhatsApp, email, or book time with our managing director — same team, your choice."}]}],"url":"/quote/","pageLabel":"Quote page"},{"page":"Our Story page","emoji":"📖","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Our Story ▸ Intro","fields":[{"l":"Eyebrow","t":"text","d":"Our Story"},{"l":"Heading (before accent)","t":"text","d":"Elite Prep Center is built on a simple idea:"},{"l":"Heading accent","t":"text","d":"getting your units to market"},{"l":"Heading (after accent)","t":"text","d":" should feel effortless, not risky."},{"l":"Intro aside","t":"text","d":"We focus on what happens before the errors — receiving, prep, and forward — not damage control after. Every brand deserves a clear paper trail from dock to fulfillment center."}]},{"tab":"Our Story ▸ Values","fields":[{"l":"Values kicker","t":"text","d":"Our values"},{"l":"Value 1 — title","t":"text"},{"l":"Value 1 — text","t":"text"},{"l":"Value 2 — title","t":"text"},{"l":"Value 2 — text","t":"text"},{"l":"Value 3 — title","t":"text"},{"l":"Value 3 — text","t":"text"}]},{"tab":"Our Story ▸ Mission & Vision","fields":[{"l":"Mission label","t":"text","d":"Mission"},{"l":"Mission text","t":"text","d":"To make fulfillment simple, fast, and reliable for growing brands, handling the operational complexity from warehouse to marketplace and customer, so founders can focus on building their brands and creating lasting wealth."},{"l":"Vision label","t":"text","d":"Vision"},{"l":"Vision text","t":"text","d":"To help build a million consumer brands scale faster by becoming the supply chain partner behind their growth."}]},{"tab":"Our Story ▸ Timeline","fields":[{"l":"Timeline eyebrow","t":"text","d":"Our journey"},{"l":"Timeline heading","t":"text","d":"From vision to reality"},{"l":"Timeline lead","t":"text","d":"From a home garage to a specialized multi-channel 3PL — the milestones that shaped Elite Prep Center."},{"l":"Milestone 1 — year","t":"text"},{"l":"Milestone 1 — title","t":"text"},{"l":"Milestone 1 — text","t":"text"},{"l":"Milestone 2 — year","t":"text"},{"l":"Milestone 2 — title","t":"text"},{"l":"Milestone 2 — text","t":"text"},{"l":"Milestone 3 — year","t":"text"},{"l":"Milestone 3 — title","t":"text"},{"l":"Milestone 3 — text","t":"text"},{"l":"Milestone 4 — year","t":"text"},{"l":"Milestone 4 — title","t":"text"},{"l":"Milestone 4 — text","t":"text"},{"l":"Milestone 5 — year","t":"text"},{"l":"Milestone 5 — title","t":"text"},{"l":"Milestone 5 — text","t":"text"}]},{"tab":"Our Story ▸ Gallery","fields":[{"l":"Gallery heading","t":"text","d":"Life at Elite Prep"},{"l":"Gallery lead","t":"text","d":"The people, the floor, and the work behind every shipment."},{"l":"Gallery image 1","t":"image"},{"l":"Gallery image 2","t":"image"},{"l":"Gallery image 3","t":"image"},{"l":"Gallery image 4","t":"image"},{"l":"Gallery image 5","t":"image"},{"l":"Gallery image 6","t":"image"}]},{"tab":"Our Story ▸ CTA","fields":[{"l":"CTA heading","t":"text","d":"Ready to prep with a team that gets it?"},{"l":"Primary CTA","t":"link","d":"One-click onboarding"},{"l":"Secondary CTA","t":"link"}]}],"url":"/about-us/","pageLabel":"Our Story page"},{"page":"Managing Director page","emoji":"👤","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Managing Director ▸ Hero","fields":[{"l":"Kicker","t":"text","d":"Managing Director"},{"l":"Heading","t":"text","d":"Building Businesses. Strengthening Supply Chains. Creating Lasting Impact."},{"l":"Lead","t":"text","d":"Two decades of building brands, supply chains, and businesses that stand the test of time — now applied to marketplace prep at ElitePrep Center."},{"l":"Hero portrait","t":"image"},{"l":"Hero CTA 1","t":"link","d":"Explore the journey"},{"l":"Hero CTA 2","t":"link"}]},{"tab":"Managing Director ▸ About","fields":[{"l":"About heading","t":"text","d":"More Than a Managing Director."},{"l":"About paragraph 1","t":"text","d":"I am a builder at heart. Over the years, I have had the privilege of building businesses, creating thousands of jobs, working with incredible people, and solving real problems for customers."},{"l":"About closer","t":"text","d":"This is my journey."},{"l":"About image","t":"image"}]},{"tab":"Managing Director ▸ Journey","fields":[{"l":"Journey heading","t":"text","d":"The Journey So Far"},{"l":"Milestone 1 — year","t":"text"},{"l":"Milestone 1 — title","t":"text"},{"l":"Milestone 1 — text","t":"text"},{"l":"Milestone 1 — image","t":"image"},{"l":"Milestone 2 — year","t":"text"},{"l":"Milestone 2 — title","t":"text"},{"l":"Milestone 2 — text","t":"text"},{"l":"Milestone 2 — image","t":"image"},{"l":"Milestone 3 — year","t":"text"},{"l":"Milestone 3 — title","t":"text"},{"l":"Milestone 3 — text","t":"text"},{"l":"Milestone 3 — image","t":"image"},{"l":"Milestone 4 — year","t":"text"},{"l":"Milestone 4 — title","t":"text"},{"l":"Milestone 4 — text","t":"text"},{"l":"Milestone 4 — image","t":"image"},{"l":"Milestone 5 — year","t":"text"},{"l":"Milestone 5 — title","t":"text"},{"l":"Milestone 5 — text","t":"text"},{"l":"Milestone 5 — image","t":"image"}]},{"tab":"Managing Director ▸ Brand","fields":[{"l":"Brand heading","t":"text","d":"A Brand Built With Purpose"},{"l":"Brand text","t":"text","d":"ElitePrep Center is built on trust, quality, and a deep understanding of what growing brands need. Every shipment reflects our commitment to precision, compliance, and getting it right the first time."},{"l":"Brand image","t":"image"},{"l":"Brand CTA","t":"link","d":"Explore the brand"}]},{"tab":"Managing Director ▸ Business chain","fields":[{"l":"Chain heading","t":"text","d":"The Business Behind the Brand"},{"l":"Chain lead","t":"text","d":"A resilient supply chain. End-to-end control. Consistent quality."},{"l":"Chain step 1 label","t":"text"},{"l":"Chain step 2 label","t":"text"},{"l":"Chain step 3 label","t":"text"},{"l":"Chain step 4 label","t":"text"},{"l":"Chain step 5 label","t":"text"},{"l":"Chain step 6 label","t":"text"}]},{"tab":"Managing Director ▸ Numbers","fields":[{"l":"Numbers heading","t":"text","d":"By The Numbers"},{"l":"Numbers footer text","t":"text","d":"The result wasn't just more volume. It built resilient supply chains, trusted brands, and teams that scale with confidence."},{"l":"Stat 1 — value","t":"text"},{"l":"Stat 1 — label","t":"text"},{"l":"Stat 2 — value","t":"text"},{"l":"Stat 2 — label","t":"text"},{"l":"Stat 3 — value","t":"text"},{"l":"Stat 3 — label","t":"text"},{"l":"Stat 4 — value","t":"text"},{"l":"Stat 4 — label","t":"text"}]},{"tab":"Managing Director ▸ Philosophy","fields":[{"l":"Philosophy heading","t":"text","d":"My Philosophy"},{"l":"Philosophy quote","t":"text","d":"Business is not just about numbers. It's about people, purpose, and creating long-term value."},{"l":"Value 1 — title","t":"text"},{"l":"Value 1 — text","t":"text"},{"l":"Value 2 — title","t":"text"},{"l":"Value 2 — text","t":"text"},{"l":"Value 3 — title","t":"text"},{"l":"Value 3 — text","t":"text"},{"l":"Value 4 — title","t":"text"},{"l":"Value 4 — text","t":"text"}]},{"tab":"Managing Director ▸ Legacy","fields":[{"l":"Legacy heading","t":"text","d":"Legacy & Impact"},{"l":"Legacy text","t":"text","d":"Creating opportunities. Empowering people. Giving back to the community."},{"l":"Legacy pillar 1","t":"text"},{"l":"Legacy photo 1","t":"image"},{"l":"Legacy pillar 2","t":"text"},{"l":"Legacy photo 2","t":"image"},{"l":"Legacy pillar 3","t":"text"},{"l":"Legacy photo 3","t":"image"}]},{"tab":"Managing Director ▸ Future","fields":[{"l":"Future heading","t":"text","d":"The Story Isn't Finished"},{"l":"Future lead","t":"text","d":"There is still so much to build. New ideas. New ventures. New impact."},{"l":"Future card 1 title","t":"text"},{"l":"Future card 2 title","t":"text"},{"l":"Future card 3 title","t":"text"}]},{"tab":"Managing Director ▸ Connect","fields":[{"l":"Connect heading","t":"text","d":"Let's Talk."},{"l":"Connect text","t":"text","d":"I'm always open to meaningful conversations about business, partnerships, ideas, and impact."},{"l":"Connect CTA","t":"link","d":"Start a conversation"}]}],"url":"/managing-director/","pageLabel":"Managing Director page"},{"page":"Join Our Team page","emoji":"🤝","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Join Team ▸ Intro","fields":[{"l":"Eyebrow","t":"text","d":"Join our team"},{"l":"Heading","t":"text","d":"Help brands scale with fulfillment that actually works."},{"l":"Intro paragraph","t":"text","d":"We are building the operations engine behind fast-growing consumer brands — from warehouse floor to marketplace shelf. If you care about precision, pace, and people, you will fit here."}]},{"tab":"Join Team ▸ Vision & Mission","fields":[{"l":"Vision label","t":"text","d":"Vision"},{"l":"Vision text","t":"text","d":"To help build a million consumer brands scale faster by becoming the supply chain partner behind their growth."},{"l":"Mission label","t":"text","d":"Mission"},{"l":"Mission text","t":"text","d":"To make fulfillment simple, fast, and reliable for growing brands, handling the operational complexity from warehouse to marketplace and customer, so founders can focus on building their brands and creating lasting wealth."}]},{"tab":"Join Team ▸ CTA","fields":[{"l":"CTA heading","t":"text","d":"Interested in joining ElitePrep?"},{"l":"Email button label","t":"text","d":"Email us"},{"l":"Secondary button label","t":"text","d":"Talk to the team"}]}],"url":"/join-our-team/","pageLabel":"Join Our Team page"},{"page":"Contact page","emoji":"✉️","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Contact ▸ Header","fields":[{"l":"Eyebrow","t":"text","d":"Get in touch"},{"l":"Hero title","t":"text","d":"Contact"}]},{"tab":"Contact ▸ Contact details","fields":[{"l":"Location label","t":"text","d":"Location"},{"l":"Address","t":"text","d":"1736 Dutch Mill Road, Franklinville, New Jersey 08322"},{"l":"Email label","t":"text","d":"Email"}]},{"tab":"Contact ▸ Form","fields":[{"l":"Form heading","t":"text","d":"Have a question?"},{"l":"Form subtext","t":"text","d":"Send us your details and we will reply with next steps."},{"l":"Gravity Form ID","t":"text"}]},{"tab":"Contact ▸ Schedule CTA","fields":[{"l":"Schedule button label","t":"text","d":"Schedule a meeting"}]}],"url":"/contact-us/","pageLabel":"Contact page"},{"page":"Blogs (menu & listing)","emoji":"📰","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Blogs Menu ▸ Dropdown images","fields":[{"l":"Dropdown card 1 — image","t":"image"},{"l":"Dropdown card 2 — image","t":"image"},{"l":"Dropdown card 3 — image","t":"image"}]},{"tab":"Blog listing ▸ Header","fields":[{"l":"Blog listing — heading","t":"text","d":"Blog"},{"l":"Blog listing — description","t":"text","d":"Prep playbooks, marketplace updates, and seller wins from ElitePrep."},{"l":"Blog listing — 'All topics' label","t":"text","d":"All topics"},{"l":"Blog listing — empty message","t":"text","d":"No posts yet. Check back soon."}]}],"url":"/blog/","pageLabel":"Blog page"},{"page":"Success story pages (labels)","emoji":"⭐","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Success story pages ▸ Labels","fields":[{"l":"Eyebrow ('Success story')","t":"text","d":"Success story"},{"l":"'Watch their story' label","t":"text","d":"Watch their story"},{"l":"'The results' heading","t":"text","d":"The results"},{"l":"'Watch the full testimonial' label","t":"text","d":"Watch the full testimonial"},{"l":"'The transformation' heading","t":"text","d":"The transformation"},{"l":"'Before' column label","t":"text","d":"Before"},{"l":"'After' column label","t":"text","d":"After"},{"l":"CTA heading","t":"text","d":"Want a similar outcome for your business?"},{"l":"CTA copy","t":"text","d":"Get marketplace-ready prep, clear reporting, and a partner who knows your name."},{"l":"CTA button label","t":"text","d":"Let's start a conversation"}]}],"url":"/","pageLabel":"Any success story page"},{"page":"Buttons & small labels","emoji":"🔤","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Misc labels","fields":[{"l":"Homepage trust ▸ 'Watch the review' label","t":"text","d":"Watch the review"},{"l":"Contact page ▸ WhatsApp label","t":"text","d":"WhatsApp"},{"l":"Contact page ▸ form fallback line","t":"text","d":"Prefer email? Reach us directly:"}]},{"tab":"Menu & button labels","fields":[{"l":"Top menu — 'Company'","t":"text","d":"Company"},{"l":"Top menu — 'What we do'","t":"text","d":"What we do"},{"l":"Top menu — 'Success stories'","t":"text","d":"Success stories"},{"l":"Top menu — 'Blogs'","t":"text","d":"Blogs"},{"l":"'Read More' (blog & story cards)","t":"text","d":"Read More"},{"l":"Blogs menu — 'View all blogs'","t":"text","d":"View all blogs"},{"l":"Blog post — 'All blogs' back link","t":"text","d":"All blogs"},{"l":"Blog listing — search box hint ('Search')","t":"text","d":"Search"},{"l":"Amazon / Walmart — 'Get a custom quote' button","t":"text","d":"Get a custom quote"},{"l":"Amazon / Walmart — 'See every step' link","t":"text","d":"See every step"},{"l":"Pricing filter — 'All'","t":"text","d":"All"},{"l":"Pricing filter — 'Standard'","t":"text","d":"Standard"},{"l":"Pricing filter — 'Add-on'","t":"text","d":"Add-on"},{"l":"Pricing — 'Search' label","t":"text","d":"Search"},{"l":"Pricing — search box hint ('Prep, storage, container…')","t":"text","d":"Prep, storage, container…"},{"l":"Map — 'from EPC'","t":"text","d":"from EPC"},{"l":"Map — 'drive time'","t":"text","d":"drive time"},{"l":"Map — 'Address'","t":"text","d":"Address"},{"l":"Map — 'Time zone'","t":"text","d":"Time zone"},{"l":"Map — 'Local time now'","t":"text","d":"Local time now"},{"l":"Map — 'Click to expand'","t":"text","d":"Click to expand"}]}],"url":"/","pageLabel":"Buttons across the website"},{"page":"Logos, photos & videos","emoji":"🖼️","where":"ElitePrep Content","save":"Save content","sections":[{"tab":"Logos ▸ Site logo & partner badges","fields":[{"l":"Site logo (header & footer)","t":"image"},{"l":"Amazon SPN badge","t":"image"},{"l":"Walmart Marketplace badge","t":"image"},{"l":"Amazon logo (homepage tabs & Services page)","t":"image"},{"l":"Walmart logo (homepage tabs & Services page)","t":"image"},{"l":"TikTok Shop logo (homepage tabs & Services page)","t":"image"},{"l":"Map pin logo — Amazon","t":"image"},{"l":"Map pin logo — Walmart","t":"image"},{"l":"Map pin logo — TikTok","t":"image"}]},{"tab":"Videos ▸ Managing Director & Services","fields":[{"l":"Managing Director video URL","t":"link"},{"l":"Services page top video URL","t":"link"}]},{"tab":"Photos ▸ Background photos","fields":[{"l":"Mission / Vision background photo","t":"image"}]}],"url":"/","pageLabel":"Homepage (logo at the top-left)"},{"page":"Amazon / Walmart pages","emoji":"🛒","where":"Pages menu → open “Amazon FBA Prep” or “Walmart WFS Prep” → Edit","save":"Update","sections":[{"tab":"Amazon / Walmart ▸ Hero","fields":[{"l":"Eyebrow","t":"text","d":"Amazon FBA prep — Franklinville, NJ"},{"l":"Heading","t":"text","d":"Amazon FBA prep the way the dock actually works."},{"l":"Lead","t":"text","d":"Amazon stopped fixing your inbound mistakes. If the FNSKU is crooked, the polybag is the wrong mil, or the expiration date does not match the ASN, the pallet sits — or gets refused. This is the floor-level path every shipment takes at Elite Prep Center before it rolls to an Amazon fulfillment center."}]},{"tab":"Amazon / Walmart ▸ Problem","fields":[{"l":"Problem heading","t":"text","d":"The problem sellers live with every week"},{"l":"Problem bullet 1","t":"text"},{"l":"Problem bullet 2","t":"text"},{"l":"Problem bullet 3","t":"text"},{"l":"Guide button label","t":"text","d":"Prep Work For Amazon FBA"},{"l":"Guide note","t":"text","d":"Need the written spec sheet? The original guide still lives here — this page is the operational walkthrough."}]},{"tab":"Amazon / Walmart ▸ Steps","fields":[{"l":"Steps heading","t":"text","d":"What happens to your units, step by step"},{"l":"Steps intro","t":"text","d":"This is the conversation we have on the floor — not a marketing funnel. Hopstack is the system of record for receipts, tasks, and photos. Drop live screenshots in WP admin when you want the exact UI next to each step."},{"l":"Step 1 — title","t":"text","d":"Inbound plan, carton IDs, and the ASN"},{"l":"Step 1 — copy","t":"text","d":"Before a truck is booked, we need the shipment ID, SKU list, and expected carton count. If Seller Central says 42 cartons and the BOL says 40, we catch it here — not after Amazon has already scanned a short pallet. Carton labels (FBA shipment + box ID) have to match the plan. We will not invent a box ID on the dock to “make it work.”"},{"l":"Step 1 — Hopstack / warehouse photo","t":"image"},{"l":"Step 1 — photo caption","t":"text"},{"l":"Step 2 — title","t":"text","d":"Freight lands at Franklinville"},{"l":"Step 2 — copy","t":"text","d":"We are 17 miles from Amazon — not a cross-country hop. Truck, LTL, or small parcel: we book a receiving window so your freight is not sitting in a yard hoping someone has a door. Photos start at the seal and the first pallet off the truck. If freight is wet, crushed, or short, that is documented before anyone opens a carton."},{"l":"Step 2 — Hopstack / warehouse photo","t":"image"},{"l":"Step 2 — photo caption","t":"text"},{"l":"Step 3 — title","t":"text","d":"Receive against the ASN — count, then argue"},{"l":"Step 3 — copy","t":"text","d":"Every carton is checked in against what you said was coming. Overages and shortages are flagged with photos, not a vague “we think we are missing two.” If a SKU is mixed in a carton that the plan called single-SKU, we stop and ask. Guessing is how you get a chargeback two weeks later."},{"l":"Step 3 — Hopstack / warehouse photo","t":"image"},{"l":"Step 3 — photo caption","t":"text"},{"l":"Step 4 — title","t":"text","d":"Inspect, photo, and quarantine exceptions"},{"l":"Step 4 — copy","t":"text","d":"Damaged units, missing inner packs, and unlabeled product do not go onto a prep station. They go into exception with a photo trail so you can decide: prep anyway, return to vendor, or dispose. You should not find out about a crushed case after it has already been labeled and billed."},{"l":"Step 4 — Hopstack / warehouse photo","t":"image"},{"l":"Step 4 — photo caption","t":"text"},{"l":"Step 5 — title","t":"text","d":"FNSKU, polybag, and expiration work"},{"l":"Step 5 — copy","t":"text","d":"This is the work Amazon no longer does for you. FNSKUs have to scan, sit in the right place, and not cover another barcode. Polybags need the right thickness and suffocation warning when required. Expiration dates need the format Amazon wants, on the unit and the master carton, with enough remaining life to clear the FC. We run this as a station checklist — not “whatever the last person remembered.”"},{"l":"Step 5 — Hopstack / warehouse photo","t":"image"},{"l":"Step 5 — photo caption","t":"text"},{"l":"Step 6 — title","t":"text","d":"Kitting, inserts, and carton rebuilds"},{"l":"Step 6 — copy","t":"text","d":"Bundles, thank-you cards, and multipacks are built to your spec, then treated as a new SKU with its own FNSKU. Cartons that arrived as a mess get rebuilt so box content in Seller Central is true. A pretty kit that does not match the inbound plan is still a problem carton."},{"l":"Step 6 — Hopstack / warehouse photo","t":"image"},{"l":"Step 6 — photo caption","t":"text"},{"l":"Step 7 — title","t":"text","d":"Box content, pallet, and the handoff to Amazon"},{"l":"Step 7 — copy","t":"text","d":"We confirm box content, apply Amazon shipment labels, and palletize to the FC that the plan named. Stretch wrap, corner boards, and weight limits are not optional theater — they are how a pallet survives the last 20 minutes of the lane. Then it leaves. You get confirmation that it left, not a shrug."},{"l":"Step 7 — Hopstack / warehouse photo","t":"image"},{"l":"Step 7 — photo caption","t":"text"},{"l":"Step 8 — title","t":"text","d":"Removals, returns, and the second pass"},{"l":"Step 8 — copy","t":"text","d":"When you pull inventory out of Amazon — removals, customer returns, or a failed inbound — it comes back here. We inspect, relabel with a new FNSKU if needed, re-prep to the current rule set, and send it on a new inbound plan. Removals are not a junk pile. They are recoverable units if someone treats them like inventory."},{"l":"Step 8 — Hopstack / warehouse photo","t":"image"},{"l":"Step 8 — photo caption","t":"text"}]},{"tab":"Amazon / Walmart ▸ CTA","fields":[{"l":"CTA heading","t":"text","d":"Send the next inbound with a receiving plan, not a hope."},{"l":"CTA copy","t":"text","d":"Share SKU counts, marketplace, and timing. We will tell you if we have capacity — and what the first dock appointment looks like."}]}],"url":"/amazon-fba-prep/","pageLabel":"Amazon page","kind":"amazon"},{"page":"Success Stories","emoji":"⭐","where":"Success Stories menu → open the story (Ajayi Popcorn = video 2 · Daka Vitamins = video 3)","save":"Update","sections":[{"tab":"Success Story ▸ Hero","fields":[{"l":"Brand name","t":"text"},{"l":"Headline prefix","t":"text"},{"l":"Headline highlight","t":"text"},{"l":"Hero description","t":"text"},{"l":"Hero image","t":"image"},{"l":"Menu card image","t":"image"},{"l":"Testimonial video URL","t":"link"}]},{"tab":"Success Story ▸ Before EPC","fields":[{"l":"Before section heading","t":"text"},{"l":"Before item 1","t":"text"},{"l":"Before item 2","t":"text"},{"l":"Insight — lead","t":"text"},{"l":"Insight — bold phrase","t":"text"},{"l":"Insight — tail","t":"text"}]},{"tab":"Success Story ▸ What EPC did","fields":[{"l":"Strategy section heading","t":"text"},{"l":"Strategy 1 — icon","t":"text"},{"l":"Strategy 1 — title","t":"text"},{"l":"Strategy 1 — text","t":"text"},{"l":"Strategy 2 — icon","t":"text"},{"l":"Strategy 2 — title","t":"text"},{"l":"Strategy 2 — text","t":"text"},{"l":"Strategy 3 — icon","t":"text"},{"l":"Strategy 3 — title","t":"text"},{"l":"Strategy 3 — text","t":"text"},{"l":"Strategy 4 — icon","t":"text"},{"l":"Strategy 4 — title","t":"text"},{"l":"Strategy 4 — text","t":"text"},{"l":"Strategy 5 — icon","t":"text"},{"l":"Strategy 5 — title","t":"text"},{"l":"Strategy 5 — text","t":"text"}]},{"tab":"Success Story ▸ Results","fields":[{"l":"Results summary","t":"text"},{"l":"Result 1 — icon","t":"text"},{"l":"Result 1 — value","t":"text"},{"l":"Result 1 — label","t":"text"},{"l":"Result 1 — sublabel (optional)","t":"text"},{"l":"Result 2 — icon","t":"text"},{"l":"Result 2 — value","t":"text"},{"l":"Result 2 — label","t":"text"},{"l":"Result 2 — sublabel (optional)","t":"text"},{"l":"Result 3 — icon","t":"text"},{"l":"Result 3 — value","t":"text"},{"l":"Result 3 — label","t":"text"},{"l":"Result 3 — sublabel (optional)","t":"text"},{"l":"Result 4 — icon","t":"text"},{"l":"Result 4 — value","t":"text"},{"l":"Result 4 — label","t":"text"},{"l":"Result 4 — sublabel (optional)","t":"text"}]},{"tab":"Success Story ▸ Quote / founder","fields":[{"l":"Quote","t":"text"},{"l":"Founder / attribution name","t":"text"},{"l":"Founder role","t":"text"},{"l":"Portrait caption","t":"text"},{"l":"Founder / portrait image","t":"image"}]},{"tab":"Success Story ▸ Transformation","fields":[{"l":"Before column — item 1","t":"text"},{"l":"Before column — item 2","t":"text"},{"l":"Before column — item 3","t":"text"},{"l":"Before column — item 4","t":"text"},{"l":"After column — item 1","t":"text"},{"l":"After column — item 2","t":"text"},{"l":"After column — item 3","t":"text"},{"l":"After column — item 4","t":"text"}]}],"url":"/","pageLabel":"Success story pages","kind":"story"},{"page":"Pricing prices (rate rows)","emoji":"💲","where":"Pricing Rates menu → open a row, or Add New","save":"Update","sections":[{"tab":"Boxes on the edit screen","fields":[{"l":"Category","t":"text"},{"l":"Type","t":"text"},{"l":"Volume band","t":"text"},{"l":"Unit of measure","t":"text","d":"Unit"},{"l":"Charge","t":"text"},{"l":"Notes","t":"text"}]}],"url":"/pricing/","pageLabel":"Pricing page","kind":"rate"},{"page":"Blog posts","emoji":"📝","where":"Posts menu → Add New, or open a post","save":"Publish (or Update)","sections":[{"name":"Write / edit the article","tab":"Type the title and the article text","fields":[{"l":"Title","t":"text"},{"l":"Body / content","t":"text"}]},{"name":"Cover image & category","tab":"On the right side of the editor","fields":[{"l":"Featured image (the cover)","t":"image"},{"l":"Category","t":"text"}]}],"url":"/blog/","pageLabel":"Blog page","kind":"blog"}];
+const SITE = 'https://eliteprepcenter.com';
+
+// ---------- helpers ----------
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag = t => t === 'image' ? '<span class="tag i">PHOTO</span>' : (t === 'link' ? '<span class="tag l">LINK</span>' : '<span class="tag t">WORDS</span>');
+const partName = s => { const t = s.tab || ''; const i = t.indexOf('▸'); return (i >= 0 ? t.slice(i + 1) : (s.name || t)).trim(); };
+const isAcf = p => p.where === 'ElitePrep Content';
+const isVideo = f => /video/i.test(f.l) && f.t === 'link';
+
+// ---------- pictures ----------
+const MENU = ['🏠 Dashboard', '📌 Posts', '🖼️ Media', '📄 Pages', '⭐ Success Stories', '💲 Pricing Rates', '✏️ ElitePrep Content', '🎨 Appearance'];
+function picMenu(hot) {
+  return `<div class="mock"><div class="cap">WordPress · left menu</div><div class="m-side">${MENU.map(m => `<div class="${m.includes(hot) ? 'hot' : ''}">${m}</div>`).join('')}</div></div>`;
+}
+function picTabs(tab) {
+  const around = ['Homepage ▸ Hero', 'Services ▸ Hero', 'Our Story ▸ Values'].filter(x => x !== tab).slice(0, 2);
+  const tabs = [around[0], tab, around[1]];
+  return `<div class="mock"><div class="cap">ElitePrep Content · grey tab buttons at the top</div><div class="m-body"><p class="m-h">ElitePrep Content</p>
+    <div class="m-tabs">${tabs.map(t => `<span class="m-tab ${t === tab ? 'hot' : ''}">${esc(t)}</span>`).join('')}<span class="m-tab">…</span></div></div></div>`;
+}
+function picBox(f, mode) {
+  let inner;
+  if (f.t === 'image') {
+    inner = `<div class="m-img"><div class="m-thumb"></div><div><span class="m-link ${mode === 'remove' ? 'hot' : ''}">Remove</span></div></div>`;
+    if (mode === 'add') inner = `<div class="m-img"><span class="m-input empty" style="flex:1">No image selected</span><span class="m-btn ghost hot">Add Image</span></div>`;
+  } else if (f.t === 'link' && !isVideo(f)) {
+    inner = mode === 'pop'
+      ? `<div class="m-pop"><b>Insert/edit link</b><div class="row"><span>URL</span><span class="m-input hot">https://…</span></div><div class="row"><span>Link Text</span><span class="m-input">${esc(f.d || 'Button words')}</span></div><div style="text-align:right;margin-top:.6rem"><span class="m-btn">Update</span></div></div>`
+      : `<div class="m-row"><span class="m-input" style="flex:1">${esc(f.d || 'Button words')}</span><span class="${mode === 'pencil' ? 'hot' : ''}">✏️</span><span>✖</span></div>`;
+  } else {
+    const val = f.d ? esc(f.d) : 'Empty box — the website shows its built-in text';
+    inner = `<div class="m-input ${f.d ? '' : 'empty'} ${mode === 'type' ? 'hot' : ''}">${val}</div>`;
+  }
+  return `<div class="mock"><div class="cap">the box you want</div><div class="m-body" style="padding-top:.2rem"><div class="m-field"><div class="m-label">${esc(f.l)}</div>${inner}</div></div></div>`;
+}
+function picSave(label) {
+  const right = label !== 'Save content';
+  return `<div class="mock"><div class="cap">${right ? 'blue button on the right side' : 'bottom of the page'}</div><div class="m-body" style="text-align:${right ? 'right' : 'left'}"><span class="m-btn hot">${esc(label)}</span></div></div>`;
+}
+function picCache() {
+  return `<div class="mock"><div class="cap">black bar at the very top</div><div class="m-top"><span>Ⓦ Elite Prep Center</span><span>+ New</span><span class="hot" style="padding:.1rem .35rem">Clear Caches</span><span>Howdy, odi</span></div></div>`;
+}
+function picSite(title) {
+  return `<div class="mock"><div class="cap">eliteprepcenter.com — your website</div><div class="m-site"><div class="hero">${esc(title)}</div><div class="bar"></div><div class="bar" style="width:70%"></div></div></div>`;
+}
+function picList(menu, item) {
+  return `<div class="mock"><div class="cap">${esc(menu)}</div><div class="m-list">${[item, '…'].map((x, i) => `<div class="${i === 0 ? 'hot' : ''}">${esc(x)}</div>`).join('')}</div></div>`;
+}
+const step = (n, text, pic) => `<div class="bigstep"><span class="num ${n === '✓' ? 'done' : ''}">${n}</span><div class="stext">${text}</div>${pic ? `<div class="pic">${pic}</div>` : ''}</div>`;
+
+// ---------- the 6 steps ----------
+const demo = { l: 'Values kicker', t: 'text', d: 'What we stand for' };
+document.getElementById('bigSteps').innerHTML = [
+  step(1, 'In the <b>black menu on the left</b>, click <b>ElitePrep Content</b>.', picMenu('ElitePrep Content')),
+  step(2, 'At the top you see many <b>grey buttons</b> (tabs). Click the one for your page and part, like <span class="mono">Our Story ▸ Values</span>.<small>Each grey button opens a different set of boxes.</small>', picTabs('Our Story ▸ Values')),
+  step(3, 'Find the <b>box</b> with the right name. The box shows the words that are on the website now.', picBox(demo)),
+  step(4, '<b>Change it.</b> Words: click in the box and type. Photo or button: see <a href="#how">How to change each kind of box</a>.', picBox(demo, 'type')),
+  step(5, 'Scroll <b>all the way down</b> and click the blue <b>Save content</b> button. Wait until you see <b>"Content saved."</b>', picSave('Save content')),
+  step(6, 'In the <b>black bar at the very top</b>, click <b>Clear Caches</b>. Then open the website and look — your change is there! 🎉', picCache()),
+].join('');
+
+// ---------- per-box steps ----------
+function whereSteps(p, s) {
+  // Returns the opening steps (how to reach the tab) for this page type.
+  const out = [];
+  if (isAcf(p)) {
+    out.push(['In the black menu on the left, click <b>ElitePrep Content</b>.', picMenu('ElitePrep Content')]);
+    out.push([`Click the grey tab button <span class="mono">${esc(s.tab)}</span>.<small>Can't see it? The grey buttons are at the top of the page — look along all the rows.</small>`, picTabs(s.tab)]);
+  } else if (p.kind === 'amazon') {
+    out.push(['In the black menu on the left, click <b>Pages</b>.', picMenu('Pages')]);
+    out.push(['Click the <b>Amazon</b> page (its web address ends in <b>amazon-fba-prep</b>) — or the <b>Walmart</b> page (<b>walmart-wfs-prep</b>). Both pages have the same boxes.<small>Can\'t see it? Type <b>Amazon</b> in the "Search Pages" box at the top right.</small>', picList('Pages', 'Amazon FBA Prep')]);
+    out.push([`Scroll down below the page title to the boxes. Click the tab <span class="mono">${esc(s.tab)}</span>.`, picTabs(s.tab)]);
+  } else if (p.kind === 'story') {
+    out.push(['In the black menu on the left, click <b>Success Stories</b>.', picMenu('Success Stories')]);
+    out.push(['Click the <b>name of the story</b> you want (for example <b>Ajayi Popcorn</b>).', picList('Success Stories', 'Ajayi Popcorn')]);
+    out.push([`Scroll down to the boxes. Click the tab <span class="mono">${esc(s.tab)}</span>.`, picTabs(s.tab)]);
+  } else if (p.kind === 'rate') {
+    out.push(['In the black menu on the left, click <b>Pricing Rates</b>.', picMenu('Pricing Rates')]);
+    out.push(['Click the <b>price row</b> you want to change (or <b>Add New</b> for a new row).', picList('Pricing Rates', 'Prep & labeling — per unit')]);
+  } else if (p.kind === 'blog') {
+    out.push(['In the black menu on the left, click <b>Posts</b>.', picMenu('Posts')]);
+    out.push(['Click the <b>post title</b> to edit it, or click <b>Add New</b> at the top for a new post.', picList('Posts', 'Walmart WFS prep requirements')]);
+  }
+  return out;
+}
+function changeSteps(f, p) {
+  if (p.kind === 'blog') {
+    if (f.t === 'image') return [['On the <b>right side</b>, find <b>Featured image</b>. Click it, choose or upload a photo, then click <b>Set featured image</b>.', null]];
+    if (/Category/.test(f.l)) return [['On the <b>right side</b>, open <b>Categories</b> and tick the one you want.', null]];
+    return [['Click the title or the text and type, just like in Word.', null]];
+  }
+  if (f.t === 'image') return [
+    ['Find the box <b>' + esc(f.l) + '</b>. Click <b>Remove</b> under the old picture.', picBox(f, 'remove')],
+    ['Click <b>Add Image</b>. Pick a photo from the library, or click <b>Upload files</b> to add one from your computer.', picBox(f, 'add')],
+    ['On the right, type a few words in <b>Alt Text</b> (what the photo shows), then click the blue <b>Select</b> button.', null],
+  ];
+  if (isVideo(f)) return [
+    ['First upload the video: black menu → <b>Media</b> → <b>Add New</b> → drop your <b>MP4</b> file. When it finishes, click it and press <b>Copy URL to clipboard</b>.', picMenu('Media')],
+    [`Come back here and paste that address into the box <b>${esc(f.l)}</b> (click in it → press <kbd>Ctrl</kbd>+<kbd>V</kbd>).`, picBox({ l: f.l, t: 'text', d: '' }, 'type')],
+  ];
+  if (f.t === 'link') return [
+    [`Find the box <b>${esc(f.l)}</b>. Click the little <b>pencil ✏️</b> (or <b>Select Link</b> if it's empty).`, picBox(f, 'pencil')],
+    ['A small window opens. Paste the web address in <b>URL</b>. Type the button words in <b>Link Text</b>. Click <b>Update</b>.<small>To open another website (like Calendly) in a new tab, tick "Open link in a new tab".</small>', picBox(f, 'pop')],
+  ];
+  return [[`Find the box <b>${esc(f.l)}</b>. Click inside it, delete the old words and type the new ones.`, picBox(f, 'type')]];
+}
+function tipFor(f) {
+  const l = f.l.toLowerCase();
+  if (/phone dial|tel url|intake phone/.test(l)) return 'Type it like <b>tel:+12015551234</b> — no spaces.';
+  if (/mailto|email url/.test(l)) return 'Type it like <b>mailto:hello@eliteprepcenter.com</b>.';
+  if (/whatsapp url/.test(l)) return 'Type it like <b>https://wa.me/12015551234</b> — just numbers after wa.me/.';
+  if (/calendly|booking url/.test(l)) return 'Paste the full Calendly address, like <b>https://calendly.com/odi-eliteprepcenter/30min</b>. Every "Book a call" button uses it.';
+  if (/gravity form id/.test(l)) return 'Only a number (find it in the <b>Forms</b> menu). Ask your developer before changing it.';
+  if (f.t === 'image' && /logo|badge|pin/i.test(f.l)) return 'Use a <b>PNG or SVG</b> with a <b>see-through background</b>, about the same shape as the logo there now. Empty the box to get the old logo back.';
+  if (f.t === 'image') return 'Best size: about <b>1200–1600 pixels wide</b>, JPG. Big phone photos are fine — WordPress shrinks them.';
+  if (isVideo(f)) return 'Use an <b>MP4</b> file, under about 20 MB, so it loads fast on phones.';
+  if (/stat|value|miles|year/.test(l)) return 'Keep it short, like <b>24 hrs</b> or <b>2019</b> — it shows big on the page.';
+  if (/heading|title/.test(l)) return 'Keep headings short — about <b>3 to 8 words</b> looks best.';
+  return '';
+}
+function saveStep(p) {
+  const label = isAcf(p) ? 'Save content' : (p.kind === 'blog' ? 'Update' : 'Update');
+  const text = isAcf(p)
+    ? 'Scroll <b>all the way down</b> and click the blue <b>Save content</b> button. Wait for <b>"Content saved."</b>'
+    : (p.kind === 'blog' ? 'Click the blue <b>Update</b> button at the top right (or <b>Publish</b> for a new post).' : 'Click the blue <b>Update</b> button on the right side.');
+  return [text, picSave(label)];
+}
+function openSheet(pi, si, fi) {
+  const p = DATA[pi], s = p.sections[si], f = s.fields[fi];
+  const rows = [];
+  rows.push(['Log in at <a href="https://eliteprepcenter.com/wp-admin" target="_blank" rel="noopener">eliteprepcenter.com/wp-admin</a> (skip if you are already in).', null]);
+  rows.push(...whereSteps(p, s));
+  rows.push(...changeSteps(f, p));
+  rows.push(saveStep(p));
+  rows.push(['In the <b>black bar at the very top</b>, click <b>Clear Caches</b>.', picCache()]);
+  const see = p.url
+    ? `Open <a href="${SITE + p.url}" target="_blank" rel="noopener">${esc(p.pageLabel || p.page)} on the website</a> and look at <b>${esc(partName(s))}</b>. Your change is there! 🎉<small>Still the old words? Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> to refresh.</small>`
+    : 'Open the website and look. Your change is there! 🎉<small>Still the old words? Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> to refresh.</small>';
+  rows.push([see, p.url ? picSite(partName(s)) : null]);
+
+  let html = '';
+  if (f.d) html += `<div class="note good"><b>What the website says now (built-in):</b><div class="quote">${esc(f.d)}</div><small style="color:var(--muted)">If someone already changed this box, the website shows their words instead.</small></div>`;
+  html += rows.map((r, i) => step(i + 1 === rows.length ? '✓' : i + 1, r[0], r[1])).join('');
+  const tip = tipFor(f);
+  if (tip) html += `<div class="note warn"><b>Tip:</b> ${tip}</div>`;
+  if (isAcf(p)) html += `<div class="note good"><b>Made a mistake?</b> Empty the box and save again — the website goes back to its built-in ${f.t === 'image' ? 'picture' : 'words'}.</div>`;
+
+  document.getElementById('sheetTitle').innerHTML = `${tag(f.t)} ${esc(f.l)}`;
+  document.getElementById('sheetSub').textContent = partName(s) === p.page ? p.page : `${p.page} ▸ ${partName(s)}`;
+  document.getElementById('sheetBody').innerHTML = html;
+  const back = document.getElementById('sheetBack');
+  back.hidden = false; back.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('sheetClose').focus();
+}
+function closeSheet() { document.getElementById('sheetBack').hidden = true; document.body.style.overflow = ''; }
+document.getElementById('sheetClose').addEventListener('click', closeSheet);
+document.getElementById('sheetBack').addEventListener('click', e => { if (e.target.id === 'sheetBack') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+// ---------- lists ----------
+const boxButton = (pi, si, fi) => {
+  const f = DATA[pi].sections[si].fields[fi];
+  return `<button type="button" class="boxbtn" data-b="${pi}.${si}.${fi}">${tag(f.t)}<span class="lbl">${esc(f.l)}${f.d ? `<span class="now">Now: ${esc(f.d)}</span>` : ''}</span><span class="go">Show steps ›</span></button>`;
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('.boxbtn');
+  if (!b) return;
+  const [pi, si, fi] = b.dataset.b.split('.').map(Number);
+  openSheet(pi, si, fi);
+});
+function partHtml(pi, si, open) {
+  const p = DATA[pi], s = p.sections[si];
+  const where = isAcf(p) ? `Grey tab: <b>${esc(s.tab)}</b>` : esc(s.tab);
+  return `<details class="part" ${open ? 'open' : ''}><summary><span><span class="part-name">${esc(partName(s))}</span><br><span class="part-tab">${where} · ${s.fields.length} box${s.fields.length > 1 ? 'es' : ''}</span></span><span class="chev">▸</span></summary>
+    <div class="part-body"><p class="hint">Tap a box to see the steps.</p>${s.fields.map((f, fi) => boxButton(pi, si, fi)).join('')}</div></details>`;
+}
+
+// Page tiles
+const pageTiles = document.getElementById('pageTiles');
+const pagePanel = document.getElementById('pagePanel');
+DATA.forEach((p, pi) => {
+  const n = p.sections.reduce((a, s) => a + s.fields.length, 0);
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'tile';
+  el.innerHTML = `<span class="emoji">${p.emoji}</span><span class="tname">${esc(p.page)}</span><span class="tcount">${n} boxes</span>`;
+  el.addEventListener('click', () => {
+    pageTiles.querySelectorAll('.tile').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const open = isAcf(p) ? 'All of these are in <b>ElitePrep Content</b>.' : `Edit these in <b>${esc(p.where)}</b>.`;
+    document.getElementById('pagePanelHead').innerHTML = `<span>${p.emoji} ${esc(p.page)}</span>${p.url ? `<a href="${SITE + p.url}" target="_blank" rel="noopener">See this page on the website ↗</a>` : ''}`;
+    document.getElementById('pagePanelBody').innerHTML = `<p style="margin:0 0 .4rem">${open} Tap a part, then tap a box.</p>` + p.sections.map((s, si) => partHtml(pi, si, p.sections.length === 1)).join('');
+    pagePanel.hidden = false;
+    pagePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  pageTiles.appendChild(el);
+});
+
+// Search
+const SYN = { photo: 'image', photos: 'image', picture: 'image', pic: 'image', image: 'image', images: 'image', button: 'link', buttons: 'link', link: 'link', url: 'link', cta: 'link' };
+const search = document.getElementById('search');
+function runSearch(q) {
+  q = (q || '').trim().toLowerCase();
+  const results = document.getElementById('results'), count = document.getElementById('resCount');
+  document.getElementById('browse').style.display = q ? 'none' : '';
+  if (!q) { results.innerHTML = ''; count.textContent = ''; return; }
+  const words = q.split(/\s+/).filter(Boolean);
+  const hits = [];
+  DATA.forEach((p, pi) => p.sections.forEach((s, si) => s.fields.forEach((f, fi) => {
+    const hay = (p.page + ' ' + (p.pageLabel || '') + ' ' + s.tab + ' ' + f.l + ' ' + (f.d || '')).toLowerCase();
+    if (words.every(w => SYN[w] ? f.t === SYN[w] || hay.includes(w) : hay.includes(w))) hits.push([pi, si, fi]);
+  })));
+  if (!hits.length) { count.textContent = ''; results.innerHTML = `<div class="res-empty">Nothing found for “${esc(q)}”.<br>Try one word, like <b>phone</b>, <b>footer</b>, <b>photo</b> or a page name like <b>our story</b>.</div>`; return; }
+  count.textContent = `${hits.length} box${hits.length > 1 ? 'es' : ''} found — tap one to see its steps`;
+  const groups = new Map();
+  hits.slice(0, 60).forEach(([pi, si, fi]) => { const k = pi + '.' + si; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(fi); });
+  results.innerHTML = [...groups].map(([k, fis]) => {
+    const [pi, si] = k.split('.').map(Number); const p = DATA[pi], s = p.sections[si];
+    const where = isAcf(p) ? `Grey tab: <b>${esc(s.tab)}</b>` : esc(p.where);
+    return `<div class="part" style="border-color:var(--accent)"><div style="padding:.8rem .95rem"><span class="part-name">${p.emoji} ${esc(p.page)} ▸ ${esc(partName(s))}</span><br><span class="part-tab">${where}</span></div><div class="part-body">${fis.map(fi => boxButton(pi, si, fi)).join('')}</div></div>`;
+  }).join('');
+}
+search.addEventListener('input', e => runSearch(e.target.value));
+
+// Stats
+const nBoxes = DATA.reduce((a, p) => a + p.sections.reduce((b, s) => b + s.fields.length, 0), 0);
+const nParts = DATA.reduce((a, p) => a + p.sections.length, 0);
+document.getElementById('stats').innerHTML = `<b>${DATA.length}</b> pages · <b>${nParts}</b> parts · <b>${nBoxes}</b> boxes — every one can be changed from WordPress.`;
+
+// How-to cards
+const HOW = [
+  ['<span class="tag t">WORDS</span> Change words', ['Click inside the box.', 'Select the old words (<kbd>Ctrl</kbd>+<kbd>A</kbd>) and type the new ones.', 'Save → Clear Caches → check the website.'], picBox({ l: 'Hero heading', t: 'text', d: 'Your inventory shouldn\'t wait.' }, 'type')],
+  ['<span class="tag i">PHOTO</span> Change a photo', ['Click <b>Remove</b> under the old photo.', 'Click <b>Add Image</b> → <b>Upload files</b> → pick your photo.', 'Type a few words in <b>Alt Text</b> → click <b>Select</b>.', 'Save → Clear Caches → check.'], picBox({ l: 'Hero portrait', t: 'image' }, 'remove')],
+  ['<span class="tag l">LINK</span> Change a button', ['Click the little <b>pencil ✏️</b> next to the button.', 'Paste the address in <b>URL</b>, type the button words in <b>Link Text</b>.', 'Click <b>Update</b> in the small window.', 'Save → Clear Caches → check.'], picBox({ l: 'Popup — secondary CTA', t: 'link', d: 'Book a Call with Odi' }, 'pop')],
+  ['🎬 Change a video', ['Black menu → <b>Media</b> → <b>Add New</b> → upload the MP4.', 'Click the video → <b>Copy URL to clipboard</b>.', 'Paste it in the video box (<kbd>Ctrl</kbd>+<kbd>V</kbd>).', 'Save → Clear Caches → check.'], null],
+];
+document.getElementById('howCards').innerHTML = HOW.map(([h, list, pic]) => `<div class="card how"><h3>${h}</h3><ol>${list.map(x => `<li>${x}</li>`).join('')}</ol>${pic ? `<div style="margin-top:.8rem">${pic}</div>` : ''}</div>`).join('');
+
+// Help
+const FAQ = [
+  ['I saved, but the website still shows the old words', ['Did you see <b>"Content saved."</b>? If not, click <b>Save content</b> again.', 'Click <b>Clear Caches</b> in the black bar at the top.', 'On the website press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).', 'Still old? Wait 2 minutes and refresh again.']],
+  ['The box is empty — is that broken?', ['No! Empty means the website shows its <b>built-in</b> words or picture.', 'Type in the box only if you want something different.', 'To go back to the built-in version later, empty the box and save.']],
+  ['I can\'t find the grey tab button', ['The grey buttons sit at the top of <b>ElitePrep Content</b>, in many rows.', 'Press <kbd>Ctrl</kbd>+<kbd>F</kbd> and type the tab name, e.g. <b>Values</b> — your browser jumps to it.', 'Or use the search box on this page to see the exact tab name.']],
+  ['I changed something by mistake', ['Words or photo in ElitePrep Content: empty the box and click <b>Save content</b> — it goes back to the built-in version.', 'Blog posts: open the post, on the right click <b>Revisions</b>, pick an older version, click <b>Restore This Revision</b>.']],
+  ['"Book a call" opens the wrong page', ['ElitePrep Content → grey tab <span class="mono">Phone / Email / WhatsApp / Calendly</span>.', 'Check the box <b>Calendly / booking URL</b> has your Calendly address.', 'If one button still goes somewhere else, open its own tab (e.g. <span class="mono">Homepage ▸ Welcome popup</span>) and empty that button\'s link box.']],
+  ['My photo looks blurry or cut off', ['Use a bigger photo — at least <b>1200 pixels wide</b>.', 'Keep the important part (a face, the product) in the <b>middle</b> of the photo.']],
+];
+document.getElementById('faq').innerHTML = FAQ.map(([q, list]) => `<details><summary>${q}</summary><div><ol>${list.map(x => `<li>${x}</li>`).join('')}</ol></div></details>`).join('');
+</script>
+</body>
+</html>

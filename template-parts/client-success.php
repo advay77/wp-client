@@ -11,6 +11,8 @@ $success_caption = advay_get_acf(
 	$front
 );
 
+$success_poster = advay_acf_image_url( advay_get_acf( 'home_success_image', '', $front ), '', 'large' );
+
 $kicker    = advay_get_acf( 'home_success_kicker', __( 'Client success', 'advay-theme' ), $front );
 $heading_1 = advay_get_acf( 'home_success_heading_1', __( 'Talk to a human who', 'advay-theme' ), $front );
 $heading_2 = advay_get_acf( 'home_success_heading_2', __( 'knows your name.', 'advay-theme' ), $front );
@@ -56,6 +58,8 @@ $success_cta_secondary_url   = advay_acf_link_url( $success_cta_secondary, $md_u
 				array(
 					'wrapper_class' => 'success-media-video',
 					'aria_label'    => $success_caption,
+					'poster'        => $success_poster,
+					'play'          => 'hover',
 				)
 			);
 			?>

@@ -32,16 +32,16 @@ if ( ! $categories && $demo_mode ) {
 ?>
 <div class="container blog-shell">
 	<header class="blog-hero">
-		<h1><?php esc_html_e( 'Blog', 'advay-theme' ); ?></h1>
+		<h1><?php echo esc_html( advay_get_acf( 'blog_index_heading', __( 'Blog', 'advay-theme' ), 'option' ) ); ?></h1>
 		<p class="blog-hero-lead">
-			<?php esc_html_e( 'Prep playbooks, marketplace updates, and seller wins from ElitePrep.', 'advay-theme' ); ?>
+			<?php echo esc_html( advay_get_acf( 'blog_index_lead', __( 'Prep playbooks, marketplace updates, and seller wins from ElitePrep.', 'advay-theme' ), 'option' ) ); ?>
 		</p>
 
 		<div class="blog-toolbar">
 			<label class="screen-reader-text" for="blog-category"><?php esc_html_e( 'Filter by category', 'advay-theme' ); ?></label>
 			<select class="blog-category" id="blog-category" data-blog-category>
 				<option value="<?php echo esc_url( $blog_url ); ?>" selected>
-					<?php esc_html_e( 'All topics', 'advay-theme' ); ?>
+					<?php echo esc_html( advay_get_acf( 'blog_index_all_topics', __( 'All topics', 'advay-theme' ), 'option' ) ); ?>
 				</option>
 				<?php foreach ( $categories as $category ) : ?>
 					<option value="<?php echo esc_url( $demo_mode ? $blog_url : get_category_link( $category->term_id ) ); ?>">
@@ -57,7 +57,7 @@ if ( ! $categories && $demo_mode ) {
 					type="search"
 					name="s"
 					value="<?php echo esc_attr( get_search_query() ); ?>"
-					placeholder="<?php esc_attr_e( 'Search', 'advay-theme' ); ?>"
+					placeholder="<?php echo esc_attr( advay_label( 'label_blog_search', __( 'Search', 'advay-theme' ) ) ); ?>"
 				>
 				<button type="submit" aria-label="<?php esc_attr_e( 'Search', 'advay-theme' ); ?>">
 					<span aria-hidden="true">&#128269;</span>
@@ -92,6 +92,6 @@ if ( ! $categories && $demo_mode ) {
 			?>
 		</div>
 	<?php else : ?>
-		<p class="blog-empty"><?php esc_html_e( 'No posts yet. Check back soon.', 'advay-theme' ); ?></p>
+		<p class="blog-empty"><?php echo esc_html( advay_get_acf( 'blog_index_empty', __( 'No posts yet. Check back soon.', 'advay-theme' ), 'option' ) ); ?></p>
 	<?php endif; ?>
 </div>

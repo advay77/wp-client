@@ -4,9 +4,9 @@
  */
 get_header();
 
-$amazon  = advay_asset_uri( 'images/logo-amazon.png' );
-$walmart = advay_asset_uri( 'images/logo-walmart.png' );
-$tiktok  = advay_asset_uri( 'images/logo-tiktok.png' );
+$amazon  = advay_media_image( 'logo_amazon', advay_asset_uri( 'images/logo-amazon.png' ) );
+$walmart = advay_media_image( 'logo_walmart', advay_asset_uri( 'images/logo-walmart.png' ) );
+$tiktok  = advay_media_image( 'logo_tiktok', advay_asset_uri( 'images/logo-tiktok.png' ) );
 $person  = file_exists( get_template_directory() . '/assets/images/client-success.jpg' )
 	? advay_asset_uri( 'images/client-success.jpg' )
 	: advay_asset_uri( 'images/logo.png' );
@@ -28,14 +28,35 @@ $step_img3 = advay_acf_image_url( advay_page_acf( $slug, 'services_step_3_image'
 	<section class="svc-hero">
 		<div class="svc-hero-media" aria-hidden="true">
 			<video class="svc-hero-video" autoplay muted loop playsinline preload="metadata">
-				<source src="<?php echo esc_url( advay_asset_uri( 'video/amazon.mp4' ) ); ?>" type="video/mp4">
+				<source src="<?php echo esc_url( advay_media_url( 'services_hero_video_url', advay_asset_uri( 'video/amazon.mp4' ) ) ); ?>" type="video/mp4">
 			</video>
 			<span class="svc-hero-overlay"></span>
 		</div>
 		<div class="container svc-hero-inner">
+			<div class="svc-partner-badges" aria-label="<?php esc_attr_e( 'Partner certifications', 'advay-theme' ); ?>">
+				<span class="svc-partner-badge svc-partner-badge--amazon">
+					<img
+						src="<?php echo esc_url( advay_media_image( 'badge_amazon_spn', advay_asset_uri( 'images/logo-amazon-spn.png' ) ) ); ?>"
+						alt="<?php esc_attr_e( 'Amazon SPN', 'advay-theme' ); ?>"
+						width="148"
+						height="40"
+						decoding="async"
+					>
+					<strong><?php esc_html_e( 'Amazon SPN', 'advay-theme' ); ?></strong>
+				</span>
+				<span class="svc-partner-badge svc-partner-badge--walmart">
+					<img
+						src="<?php echo esc_url( advay_media_image( 'badge_walmart_marketplace', advay_asset_uri( 'images/logo-walmart-marketplace.png' ) ) ); ?>"
+						alt="<?php esc_attr_e( 'Walmart Marketplace Approved Solution Provider', 'advay-theme' ); ?>"
+						width="148"
+						height="40"
+						decoding="async"
+					>
+				</span>
+			</div>
 			<p class="svc-pill">
 				<span class="svc-pill-ico" aria-hidden="true"></span>
-				<?php echo esc_html( advay_page_acf( $slug, 'services_pill', __( 'ElitePrep for marketplace prep', 'advay-theme' ) ) ); ?>
+				<?php echo esc_html( advay_page_acf( $slug, 'services_pill', __( 'Elite Prep for marketplace prep', 'advay-theme' ) ) ); ?>
 			</p>
 			<h1><?php echo esc_html( advay_page_acf( $slug, 'services_heading', __( 'Get more inventory into Amazon, Walmart, TikTok, and DTC.', 'advay-theme' ) ) ); ?></h1>
 			<p class="lead"><?php echo esc_html( advay_page_acf( $slug, 'services_lead', __( 'Receiving, labeling, kitting, and forwarding from Franklinville — built for FBA, WFS, TikTok Shop, and DTC, not a generic 3PL floor.', 'advay-theme' ) ) ); ?></p>
@@ -44,21 +65,21 @@ $step_img3 = advay_acf_image_url( advay_page_acf( $slug, 'services_step_3_image'
 				<a class="svc-text-link" href="#why"><?php echo esc_html( advay_page_acf( $slug, 'services_see_link', __( 'See how it works', 'advay-theme' ) ) ); ?></a>
 			</div>
 			<div class="svc-tiles" id="platforms">
-				<a class="svc-tile svc-tile--amazon" id="amazon" href="<?php echo esc_url( advay_platform_url( 'amazon' ) ); ?>">
+				<a class="svc-tile svc-tile--amazon" id="amazon" href="<?php echo esc_url( advay_amazon_page_url() ); ?>">
 					<img src="<?php echo esc_url( $amazon ); ?>" alt="<?php esc_attr_e( 'Amazon', 'advay-theme' ); ?>">
-					<span class="svc-tile-more"><?php esc_html_e( 'Learn more', 'advay-theme' ); ?></span>
+					<span class="svc-tile-more"><?php echo esc_html( advay_page_acf( $slug, 'services_tile_amazon', __( 'Amazon FBA prep', 'advay-theme' ) ) ); ?></span>
 				</a>
-				<a class="svc-tile svc-tile--walmart" id="walmart" href="<?php echo esc_url( advay_platform_url( 'walmart' ) ); ?>">
+				<a class="svc-tile svc-tile--walmart" id="walmart" href="<?php echo esc_url( advay_walmart_page_url() ); ?>">
 					<img src="<?php echo esc_url( $walmart ); ?>" alt="<?php esc_attr_e( 'Walmart', 'advay-theme' ); ?>">
-					<span class="svc-tile-more"><?php esc_html_e( 'Learn more', 'advay-theme' ); ?></span>
+					<span class="svc-tile-more"><?php echo esc_html( advay_page_acf( $slug, 'services_tile_walmart', __( 'Walmart WFS prep', 'advay-theme' ) ) ); ?></span>
 				</a>
 				<a class="svc-tile svc-tile--tiktok" id="tiktok" href="<?php echo esc_url( advay_platform_url( 'tiktok' ) ); ?>">
 					<img src="<?php echo esc_url( $tiktok ); ?>" alt="<?php esc_attr_e( 'TikTok Shop', 'advay-theme' ); ?>">
-					<span class="svc-tile-more"><?php esc_html_e( 'Learn more', 'advay-theme' ); ?></span>
+					<span class="svc-tile-more"><?php echo esc_html( advay_page_acf( $slug, 'services_tile_tiktok', __( 'Learn more', 'advay-theme' ) ) ); ?></span>
 				</a>
 				<a class="svc-tile svc-tile-dtc" id="dtc" href="<?php echo esc_url( advay_platform_url( 'dtc' ) ); ?>">
-					<span><?php esc_html_e( 'DTC', 'advay-theme' ); ?></span>
-					<span class="svc-tile-more"><?php esc_html_e( 'Learn more', 'advay-theme' ); ?></span>
+					<span><?php echo esc_html( advay_page_acf( $slug, 'services_tile_dtc_name', __( 'DTC', 'advay-theme' ) ) ); ?></span>
+					<span class="svc-tile-more"><?php echo esc_html( advay_page_acf( $slug, 'services_tile_dtc_more', __( 'Learn more', 'advay-theme' ) ) ); ?></span>
 				</a>
 			</div>
 		</div>

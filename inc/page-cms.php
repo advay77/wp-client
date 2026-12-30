@@ -44,12 +44,21 @@ function advay_cms_page_id( $slug ) {
  * @return mixed
  */
 function advay_page_acf( $slug, $key, $fallback = '' ) {
+	/*
+	 * Prefer a value saved on the page itself (legacy), then the value saved
+	 * on the ElitePrep Content options screen, then the built-in default.
+	 * Page field groups now live on the options page so they always show,
+	 * regardless of a page's assigned template.
+	 */
 	$post_id = advay_cms_page_id( $slug );
-	if ( ! $post_id ) {
-		return $fallback;
+	if ( $post_id ) {
+		$val = advay_get_acf( $key, '', $post_id );
+		if ( is_string( $val ) ? '' !== trim( $val ) : ! empty( $val ) ) {
+			return $val;
+		}
 	}
 
-	return advay_get_acf( $key, $fallback, $post_id );
+	return advay_get_acf( $key, $fallback, advay_acf_front_id() );
 }
 
 /**

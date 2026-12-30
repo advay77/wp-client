@@ -27,7 +27,7 @@ $footer_cta  = advay_footer_cta();
 
 		<div class="footer-grid">
 			<div class="footer-col">
-				<h2 class="footer-heading"><?php esc_html_e( 'Explore', 'advay-theme' ); ?></h2>
+				<h2 class="footer-heading"><?php echo esc_html( advay_label( 'footer_col_explore', __( 'Explore', 'advay-theme' ) ) ); ?></h2>
 				<nav aria-label="<?php esc_attr_e( 'Footer', 'advay-theme' ); ?>">
 					<?php
 					wp_nav_menu(
@@ -44,28 +44,28 @@ $footer_cta  = advay_footer_cta();
 			</div>
 
 			<div class="footer-col">
-				<h2 class="footer-heading"><?php esc_html_e( 'Services', 'advay-theme' ); ?></h2>
+				<h2 class="footer-heading"><?php echo esc_html( advay_label( 'footer_col_services', __( 'Services', 'advay-theme' ) ) ); ?></h2>
 				<ul class="footer-menu">
-					<li><a href="<?php echo esc_url( advay_services_url( 'amazon' ) ); ?>"><?php esc_html_e( 'Amazon FBA prep', 'advay-theme' ); ?></a></li>
-					<li><a href="<?php echo esc_url( advay_services_url( 'walmart' ) ); ?>"><?php esc_html_e( 'Walmart WFS prep', 'advay-theme' ); ?></a></li>
-					<li><a href="<?php echo esc_url( advay_services_url( 'tiktok' ) ); ?>"><?php esc_html_e( 'TikTok Shop prep', 'advay-theme' ); ?></a></li>
-					<li><a href="<?php echo esc_url( advay_receiving_url() ); ?>"><?php esc_html_e( 'Receiving, labeling & forwarding', 'advay-theme' ); ?></a></li>
+					<li><a href="<?php echo esc_url( advay_services_url( 'amazon' ) ); ?>"><?php echo esc_html( advay_label( 'footer_svc_amazon', __( 'Amazon FBA prep', 'advay-theme' ) ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( advay_services_url( 'walmart' ) ); ?>"><?php echo esc_html( advay_label( 'footer_svc_walmart', __( 'Walmart WFS prep', 'advay-theme' ) ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( advay_services_url( 'tiktok' ) ); ?>"><?php echo esc_html( advay_label( 'footer_svc_tiktok', __( 'TikTok Shop prep', 'advay-theme' ) ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( advay_receiving_url() ); ?>"><?php echo esc_html( advay_label( 'footer_svc_receiving', __( 'Receiving, labeling & forwarding', 'advay-theme' ) ) ); ?></a></li>
 				</ul>
 			</div>
 
 			<div class="footer-col">
-				<h2 class="footer-heading"><?php esc_html_e( 'Company', 'advay-theme' ); ?></h2>
+				<h2 class="footer-heading"><?php echo esc_html( advay_label( 'footer_col_company', __( 'Company', 'advay-theme' ) ) ); ?></h2>
 				<ul class="footer-menu">
-					<li><a href="<?php echo esc_url( advay_pricing_url() ); ?>"><?php esc_html_e( 'Pricing', 'advay-theme' ); ?></a></li>
-					<li><a href="<?php echo esc_url( advay_onboarding_url() ); ?>"><?php esc_html_e( 'Onboarding', 'advay-theme' ); ?></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/#how-it-works' ) ); ?>"><?php esc_html_e( 'How it works', 'advay-theme' ); ?></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/#testimonials' ) ); ?>"><?php esc_html_e( 'Success stories', 'advay-theme' ); ?></a></li>
-					<li><a href="<?php echo esc_url( advay_contact_page_url() ); ?>"><?php esc_html_e( 'Contact', 'advay-theme' ); ?></a></li>
+					<li><a href="<?php echo esc_url( advay_pricing_url() ); ?>"><?php echo esc_html( advay_label( 'footer_co_pricing', __( 'Pricing', 'advay-theme' ) ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( advay_onboarding_url() ); ?>"><?php echo esc_html( advay_label( 'footer_co_onboarding', __( 'Onboarding', 'advay-theme' ) ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/#how-it-works' ) ); ?>"><?php echo esc_html( advay_label( 'footer_co_how', __( 'How it works', 'advay-theme' ) ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/#testimonials' ) ); ?>"><?php echo esc_html( advay_label( 'footer_co_stories', __( 'Success stories', 'advay-theme' ) ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( advay_contact_page_url() ); ?>"><?php echo esc_html( advay_label( 'footer_co_contact', __( 'Contact', 'advay-theme' ) ) ); ?></a></li>
 				</ul>
 			</div>
 
 			<div class="footer-col">
-				<h2 class="footer-heading"><?php esc_html_e( 'Contact', 'advay-theme' ); ?></h2>
+				<h2 class="footer-heading"><?php echo esc_html( advay_label( 'footer_col_contact', __( 'Contact', 'advay-theme' ) ) ); ?></h2>
 				<ul class="footer-menu footer-contact">
 					<li>
 						<a href="<?php echo esc_url( advay_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer">
@@ -86,9 +86,9 @@ $footer_cta  = advay_footer_cta();
 			<p class="copyright">
 				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?>
 				<?php echo esc_html( get_bloginfo( 'name' ) ); ?>.
-				<?php esc_html_e( 'All rights reserved.', 'advay-theme' ); ?>
+				<?php echo esc_html( advay_label( 'footer_rights', __( 'All rights reserved.', 'advay-theme' ) ) ); ?>
 			</p>
-			<p class="footer-meta"><?php esc_html_e( 'Amazon FBA · Walmart WFS · TikTok Shop', 'advay-theme' ); ?></p>
+			<p class="footer-meta"><?php echo esc_html( advay_label( 'footer_meta', __( 'Amazon FBA · Walmart WFS · TikTok Shop', 'advay-theme' ) ) ); ?></p>
 			<nav class="legal-nav" aria-label="<?php esc_attr_e( 'Legal', 'advay-theme' ); ?>">
 				<?php
 				wp_nav_menu(

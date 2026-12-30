@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ADVAY_THEME_VERSION', '2.48.0' );
+define( 'ADVAY_THEME_VERSION', '2.66.0' );
 
 require get_template_directory() . '/inc/success-story-cpt.php';
 require get_template_directory() . '/inc/success-stories.php';
@@ -22,6 +22,7 @@ require get_template_directory() . '/inc/homepage-content.php';
 require get_template_directory() . '/inc/page-cms.php';
 require get_template_directory() . '/inc/acf-marketing-pages.php';
 require get_template_directory() . '/inc/global-chrome.php';
+require get_template_directory() . '/inc/marketplace-pages.php';
 require get_template_directory() . '/inc/ensure-marketing-pages.php';
 require get_template_directory() . '/inc/migrate-success-stories.php';
 require get_template_directory() . '/inc/migrate-pricing-rates.php';
@@ -131,25 +132,25 @@ function advay_primary_menu_fallback() {
 	$home  = trailingslashit( home_url( '/' ) );
 	$items = array(
 		array(
-			'label' => __( 'Company', 'advay-theme' ),
+			'label' => advay_label( 'nav_label_company', __( 'Company', 'advay-theme' ) ),
 			'url'   => $home . '#company',
 			'mega'  => 'company',
 			'class' => 'has-mega is-wide is-company',
 		),
 		array(
-			'label' => __( 'What we do', 'advay-theme' ),
+			'label' => advay_label( 'nav_label_what', __( 'What we do', 'advay-theme' ) ),
 			'url'   => $home . '#services',
 			'mega'  => 'what',
 			'class' => 'has-mega is-wide',
 		),
 		array(
-			'label' => __( 'Success stories', 'advay-theme' ),
+			'label' => advay_label( 'nav_label_stories', __( 'Success stories', 'advay-theme' ) ),
 			'url'   => $home . '#testimonials',
 			'mega'  => 'stories',
 			'class' => 'has-mega is-wide is-stories',
 		),
 		array(
-			'label' => __( 'Blogs', 'advay-theme' ),
+			'label' => advay_label( 'nav_label_blogs', __( 'Blogs', 'advay-theme' ) ),
 			'url'   => advay_blog_url(),
 			'mega'  => 'learn',
 			'class' => 'has-mega is-blogs',
@@ -318,12 +319,12 @@ add_filter( 'walker_nav_menu_start_el', 'advay_nav_menu_start_el', 10, 4 );
 function advay_footer_menu_fallback() {
 	$home  = trailingslashit( home_url( '/' ) );
 	$items = array(
-		array( 'label' => __( 'What we do', 'advay-theme' ), 'url' => $home . '#services' ),
-		array( 'label' => __( 'Success stories', 'advay-theme' ), 'url' => $home . '#testimonials' ),
-		array( 'label' => __( 'Learn', 'advay-theme' ), 'url' => $home . '#how-it-works' ),
-		array( 'label' => __( 'Get an Instant Quote', 'advay-theme' ), 'url' => advay_quote_url() ),
-		array( 'label' => __( 'Contact', 'advay-theme' ), 'url' => advay_contact_page_url() ),
-		array( 'label' => __( 'Company', 'advay-theme' ), 'url' => $home . '#company' ),
+		array( 'label' => advay_label( 'footer_ex_what', __( 'What we do', 'advay-theme' ) ), 'url' => $home . '#services' ),
+		array( 'label' => advay_label( 'footer_ex_stories', __( 'Success stories', 'advay-theme' ) ), 'url' => $home . '#testimonials' ),
+		array( 'label' => advay_label( 'footer_ex_learn', __( 'Learn', 'advay-theme' ) ), 'url' => $home . '#how-it-works' ),
+		array( 'label' => advay_label( 'footer_ex_quote', __( 'Get an Instant Quote', 'advay-theme' ) ), 'url' => advay_quote_url() ),
+		array( 'label' => advay_label( 'footer_ex_contact', __( 'Contact', 'advay-theme' ) ), 'url' => advay_contact_page_url() ),
+		array( 'label' => advay_label( 'footer_ex_company', __( 'Company', 'advay-theme' ) ), 'url' => $home . '#company' ),
 	);
 
 	echo '<ul class="footer-menu">';
@@ -347,12 +348,8 @@ function advay_contact_url() {
  * @return string
  */
 function advay_book_call_url() {
-	$url = advay_get_acf( 'site_calendly_url', '', advay_acf_front_id() );
-	if ( is_string( $url ) && '' !== trim( $url ) ) {
-		return $url;
-	}
-
-	return advay_contact_page_url();
+	/* Same source as the floating dock: the Calendly box, else Odi's Calendly. */
+	return advay_dock_calendly_url();
 }
 
 /**
@@ -909,6 +906,14 @@ function advay_custom_route_body_class( $classes ) {
 		$classes[] = 'page-quote';
 	}
 
+	if ( function_exists( 'is_page' ) && is_page( 'amazon-fba-prep' ) ) {
+		$classes[] = 'page-amazon-fba';
+	}
+
+	if ( function_exists( 'is_page' ) && is_page( 'walmart-wfs-prep' ) ) {
+		$classes[] = 'page-walmart-wfs';
+	}
+
 	if ( advay_is_success_story_page() ) {
 		$classes   = array_values( array_diff( $classes, array( 'home', 'blog' ) ) );
 		$classes[] = 'page-success-story';
@@ -976,6 +981,13 @@ function advay_platform_url( $id ) {
 		$id = 'amazon';
 	}
 
+	if ( 'amazon' === $id ) {
+		return advay_amazon_page_url();
+	}
+	if ( 'walmart' === $id ) {
+		return advay_walmart_page_url();
+	}
+
 	return add_query_arg( 'channel', $id, home_url( '/' ) );
 }
 
@@ -1009,6 +1021,38 @@ function advay_blog_url() {
 	}
 
 	return home_url( '/blog/' );
+}
+
+/**
+ * Existing “Prep Work For Amazon FBA” guide URL (blog post).
+ *
+ * @return string
+ */
+function advay_amazon_fba_prep_guide_url() {
+	$slugs = array( 'amazon-fba-prep-guide', 'amazon-fba-prep-guide-2026' );
+	foreach ( $slugs as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( $post instanceof WP_Post ) {
+			return get_permalink( $post );
+		}
+	}
+	return trailingslashit( advay_blog_url() ) . 'amazon-fba-prep-guide/';
+}
+
+/**
+ * Existing Walmart WFS prep guide URL (blog post).
+ *
+ * @return string
+ */
+function advay_walmart_wfs_prep_guide_url() {
+	$slugs = array( 'walmart-wfs-prep-requirements', 'walmart-wfs-prep-requirements-2026' );
+	foreach ( $slugs as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( $post instanceof WP_Post ) {
+			return get_permalink( $post );
+		}
+	}
+	return trailingslashit( advay_blog_url() ) . 'walmart-wfs-prep-requirements/';
 }
 
 /**
@@ -1276,12 +1320,46 @@ function advay_asset_uri( $relative ) {
 }
 
 /**
+ * Force “Elite Prep” (two words) for About Us branding consistency.
+ *
+ * @param string $text Source copy.
+ * @return string
+ */
+function advay_elite_prep_spacing( $text ) {
+	$text = (string) $text;
+	if ( '' === $text ) {
+		return $text;
+	}
+	return str_replace( 'ElitePrep', 'Elite Prep', $text );
+}
+
+/**
+ * Replace placeholder / stale founder names saved in ACF or older PHP copy.
+ *
+ * @param string $name Display name.
+ * @return string
+ */
+function advay_correct_public_name( $name ) {
+	$name = trim( (string) $name );
+	$map  = array(
+		'Ada Okoro'    => 'Brian McNeil',
+		'Tunde Ajayi'  => 'Bolu Ajayi',
+		'Devon Cross'  => 'David Bennett',
+	);
+	return isset( $map[ $name ] ) ? $map[ $name ] : $name;
+}
+
+/**
  * Managing Director feature video (homepage client success + MD hero).
  *
  * @return string
  */
 function advay_md_feature_video_url() {
-	return advay_asset_uri( 'video/managing-director.mp4' );
+	$file = get_template_directory() . '/assets/video/managing-director.mp4';
+	if ( file_exists( $file ) ) {
+		return advay_asset_uri( 'video/managing-director.mp4' );
+	}
+	return advay_media_url( 'md_video_url', advay_asset_uri( 'video/managing-director.mp4' ) );
 }
 
 /**
@@ -1347,7 +1425,7 @@ function advay_founder_portraits() {
 }
 
 function advay_logo_url() {
-	return advay_asset_uri( 'images/logo.png' );
+	return advay_media_image( 'site_logo', advay_asset_uri( 'images/logo.png' ) );
 }
 
 /**
@@ -1368,21 +1446,21 @@ function advay_hero_channels() {
 		array(
 			'id'       => 'amazon',
 			'label'    => __( 'Amazon FBA', 'advay-theme' ),
-			'logo'     => advay_asset_uri( 'images/logo-amazon.png' ),
+			'logo'     => advay_media_image( 'logo_amazon', advay_asset_uri( 'images/logo-amazon.png' ) ),
 			'headline' => __( 'Amazon-ready, without the risk.', 'advay-theme' ),
 			'body'     => __( 'Amazon eliminated its own prep service and raised defect penalties up to $5.72/unit. One mislabeled shipment can now cost more than it saves. We receive, inspect, label, and ship your inventory to FBA standards, accurately and on time, so those penalties never touch your margin.', 'advay-theme' ),
 		),
 		array(
 			'id'       => 'walmart',
 			'label'    => __( 'Walmart WFS', 'advay-theme' ),
-			'logo'     => advay_asset_uri( 'images/logo-walmart.png' ),
+			'logo'     => advay_media_image( 'logo_walmart', advay_asset_uri( 'images/logo-walmart.png' ) ),
 			'headline' => __( 'Walmart-ready, backed by Walmart itself.', 'advay-theme' ),
 			'body'     => __( 'We\'re one of a small number of agencies accepted into Walmart\'s Partner Incubation Program, vetted and approved to move inventory into Walmart Fulfillment Services the right way, the first time. Launch clean on the marketplace still in its early growth window.', 'advay-theme' ),
 		),
 		array(
 			'id'       => 'tiktok',
 			'label'    => __( 'TikTok Shop', 'advay-theme' ),
-			'logo'     => advay_asset_uri( 'images/logo-tiktok.png' ),
+			'logo'     => advay_media_image( 'logo_tiktok', advay_asset_uri( 'images/logo-tiktok.png' ) ),
 			'headline' => __( 'Ride the wave, don\'t miss it.', 'advay-theme' ),
 			'body'     => __( 'A viral moment can turn into a stockout in hours. We keep your inventory prepped and ready to ship the second demand spikes, so a trending video turns into revenue, not a backlog and a bad review.', 'advay-theme' ),
 		),

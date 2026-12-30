@@ -104,6 +104,16 @@ foreach ( $steps_defaults as $i => $def ) {
 		$items = $def['drawer']['items'];
 	}
 
+	$pills = array();
+	if ( ! empty( $def['pills'] ) ) {
+		foreach ( $def['pills'] as $k => $pill ) {
+			$pills[] = array(
+				'label' => advay_page_acf( $slug, 'onboarding_step_' . $n . '_pill_' . ( $k + 1 ) . '_label', $pill['label'] ),
+				'url'   => $pill['url'],
+			);
+		}
+	}
+
 	$step = array(
 		'num'    => $def['num'],
 		'label'  => advay_page_acf( $slug, 'onboarding_step_' . $n . '_label', $def['label'] ),
@@ -111,7 +121,7 @@ foreach ( $steps_defaults as $i => $def ) {
 		'text'   => advay_page_acf( $slug, 'onboarding_step_' . $n . '_text', $def['text'] ),
 		'tone'   => $def['tone'],
 		'icon'   => $def['icon'],
-		'pills'  => isset( $def['pills'] ) ? $def['pills'] : array(),
+		'pills'  => $pills,
 		'drawer' => array(
 			'label' => advay_page_acf( $slug, 'onboarding_step_' . $n . '_drawer_label', $def['drawer']['label'] ),
 			'items' => $items,
@@ -121,7 +131,8 @@ foreach ( $steps_defaults as $i => $def ) {
 	if ( 1 === $n ) {
 		$step['pills'] = array(
 			array(
-				'label' => advay_page_acf( $slug, 'onboarding_pill_call_label', __( 'WhatsApp', 'advay-theme' ) ),
+				/* The old "Call pill label" box drove this pill; read it as a fallback so saved text survives. */
+				'label' => advay_page_acf( $slug, 'onboarding_pill_whatsapp_label', advay_page_acf( $slug, 'onboarding_pill_call_label', __( 'WhatsApp', 'advay-theme' ) ) ),
 				'url'   => advay_whatsapp_url(),
 			),
 			array(

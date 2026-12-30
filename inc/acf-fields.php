@@ -51,6 +51,53 @@ function advay_get_acf( $key, $fallback = '', $post_id = false ) {
 }
 
 /**
+ * Site-wide label from ElitePrep Content ▸ Global Labels, with a default.
+ *
+ * @param string $key      Field name.
+ * @param string $fallback Default text when the box is empty.
+ * @return string
+ */
+function advay_label( $key, $fallback ) {
+	return (string) advay_get_acf( $key, $fallback, advay_acf_front_id() );
+}
+
+/**
+ * Site-wide photo / logo from ElitePrep Content ▸ Logos & Photos, with the theme file as default.
+ *
+ * @param string $key      Image field name.
+ * @param string $fallback Theme file URL shown when the box is empty.
+ * @return string
+ */
+function advay_media_image( $key, $fallback ) {
+	return advay_acf_image_url( advay_get_acf( $key, '', advay_acf_front_id() ), $fallback );
+}
+
+/**
+ * Site-wide video URL from ElitePrep Content, with the theme file as default.
+ *
+ * @param string $key      URL field name.
+ * @param string $fallback Theme file URL shown when the box is empty.
+ * @return string
+ */
+function advay_media_url( $key, $fallback ) {
+	$url = advay_get_acf( $key, '', advay_acf_front_id() );
+	return ( is_string( $url ) && '' !== trim( $url ) ) ? trim( $url ) : $fallback;
+}
+
+/**
+ * Inline style for the Mission / Vision background when a photo is set (same gradient as style.css).
+ *
+ * @return string Attribute string, or '' to keep the stylesheet photo.
+ */
+function advay_mission_bg_style() {
+	$url = advay_media_image( 'mission_bg_image', '' );
+	if ( '' === $url ) {
+		return '';
+	}
+	return ' style="' . esc_attr( 'background: linear-gradient(135deg, rgba(6, 16, 24, 0.9) 0%, rgba(6, 16, 24, 0.72) 48%, rgba(6, 16, 24, 0.88) 100%), url("' . esc_url_raw( $url ) . '") center 35% / cover no-repeat;' ) . '"';
+}
+
+/**
  * ACF image field → URL string (supports array / ID / URL return formats).
  *
  * @param mixed  $image    ACF image value.
@@ -176,7 +223,8 @@ function advay_acf_book_call_link_url( $link, $fallback = '' ) {
 	$fallback = $fallback ? $fallback : advay_book_call_url();
 	$url      = advay_acf_link_url( $link, $fallback );
 
-	if ( $url === advay_contact_url() || '#contact' === $url ) {
+	/* A "book a call" button must open Calendly, never the contact form. */
+	if ( $url === advay_contact_url() || '#contact' === $url || untrailingslashit( $url ) === untrailingslashit( advay_contact_page_url() ) ) {
 		return $fallback;
 	}
 
@@ -212,7 +260,7 @@ function advay_register_acf_field_groups() {
 			'fields'                => array(
 				array(
 					'key'   => 'field_advay_tab_hero',
-					'label' => 'Hero',
+					'label' => 'Homepage ▸ Hero',
 					'type'  => 'tab',
 					'placement' => 'top',
 				),
@@ -259,7 +307,7 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'   => 'field_advay_tab_partner',
-					'label' => 'Partner intro',
+					'label' => 'Homepage ▸ Partner intro',
 					'type'  => 'tab',
 				),
 				array(
@@ -276,7 +324,7 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'   => 'field_advay_tab_hub',
-					'label' => 'Hub section',
+					'label' => 'Homepage ▸ Hub section',
 					'type'  => 'tab',
 				),
 				array(
@@ -338,7 +386,7 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'   => 'field_advay_tab_success',
-					'label' => 'Client success',
+					'label' => 'Homepage ▸ Client success',
 					'type'  => 'tab',
 				),
 				array(
@@ -375,13 +423,13 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'           => 'field_advay_home_success_image',
-					'label'         => 'Primary portrait image',
+					'label'         => 'Video cover image',
 					'name'          => 'home_success_image',
 					'type'          => 'image',
 					'return_format' => 'array',
 					'preview_size'  => 'medium',
 					'library'       => 'all',
-					'instructions'  => 'Replaces the first rotating portrait when set. Alt text comes from the Media Library.',
+					'instructions'  => 'Picture shown on the Managing Director video before it starts playing. Leave empty for none.',
 				),
 				array(
 					'key'   => 'field_advay_home_success_caption',
@@ -391,7 +439,7 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'   => 'field_advay_tab_brands',
-					'label' => 'Brands / case studies',
+					'label' => 'Homepage ▸ Brands / case studies',
 					'type'  => 'tab',
 				),
 				array(
@@ -402,7 +450,7 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'   => 'field_advay_tab_stories',
-					'label' => 'Success stories intro',
+					'label' => 'Homepage ▸ Success stories intro',
 					'type'  => 'tab',
 				),
 				array(
@@ -419,7 +467,7 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'   => 'field_advay_tab_cta',
-					'label' => 'Bottom CTA',
+					'label' => 'Homepage ▸ Bottom CTA',
 					'type'  => 'tab',
 				),
 				array(
@@ -482,6 +530,12 @@ function advay_register_acf_field_groups() {
 			'key'                   => 'group_advay_site_contact',
 			'title'                 => 'Site Contact Information',
 			'fields'                => array(
+				/* Own tab: without it these boxes fall under the previous group's last tab. */
+				array(
+					'key'   => 'field_advay_tab_site_contact',
+					'label' => 'Phone / Email / WhatsApp / Calendly',
+					'type'  => 'tab',
+				),
 				array(
 					'key'   => 'field_advay_contact_prod_note',
 					'label' => 'Production contact checklist',
@@ -585,7 +639,7 @@ function advay_register_acf_field_groups() {
 			'fields'                => array(
 				array(
 					'key'   => 'field_advay_tab_header_chrome',
-					'label' => 'Header CTAs',
+					'label' => 'Header / Footer ▸ Header CTAs',
 					'type'  => 'tab',
 				),
 				array(
@@ -606,7 +660,7 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'   => 'field_advay_tab_footer_chrome',
-					'label' => 'Footer',
+					'label' => 'Header / Footer ▸ Footer',
 					'type'  => 'tab',
 				),
 				array(
@@ -634,7 +688,7 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'   => 'field_advay_tab_mega_company',
-					'label' => 'Company mega cards',
+					'label' => 'Header / Footer ▸ Company mega cards',
 					'type'  => 'tab',
 				),
 				array(
@@ -683,7 +737,7 @@ function advay_register_acf_field_groups() {
 				),
 				array(
 					'key'   => 'field_advay_wwd_tab',
-					'label' => 'What we do menu',
+					'label' => 'Header / Footer ▸ What we do menu',
 					'type'  => 'tab',
 				),
 				array(
@@ -1055,6 +1109,19 @@ function advay_render_site_content_page() {
 						'group_advay_homepage_complete',
 						'group_advay_site_contact',
 						'group_advay_site_chrome',
+						/* Inner-page content, edited from this one screen. */
+						'group_advay_services_page',
+						'group_advay_receiving',
+						'group_advay_onboarding',
+						'group_advay_pricing_page',
+						'group_advay_quote',
+						'group_advay_our_story',
+						'group_advay_managing_director',
+						'group_advay_jointeam_page',
+						'group_advay_contact_page',
+						'group_advay_blogs_menu',
+						'group_advay_global_labels',
+						'group_advay_site_media',
 					),
 					'submit_value' => __( 'Save content', 'advay-theme' ),
 					'updated_message' => __( 'Content saved.', 'advay-theme' ),

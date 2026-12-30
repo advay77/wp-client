@@ -48,7 +48,7 @@ $fallback = advay_blog_fallback_image( get_the_ID() );
 						<?php echo esc_html( get_the_date() ); ?>
 					</time>
 					<span class="blog-item-more">
-						<?php esc_html_e( 'Read More', 'advay-theme' ); ?>
+						<?php echo esc_html( advay_label( 'label_read_more', __( 'Read More', 'advay-theme' ) ) ); ?>
 						<span aria-hidden="true">&rarr;</span>
 					</span>
 				</span>

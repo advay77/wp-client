@@ -44,9 +44,9 @@ function advay_ss_format_quote( $quote ) {
 		return '';
 	}
 
-	$html = esc_html( $quote );
+	$html = esc_html( advay_elite_prep_spacing( $quote ) );
 	$html = preg_replace(
-		'/\b(ElitePrep(?:\s*Center)?|EPC)\b/',
+		'/\b(Elite Prep(?: Center)?|ElitePrep(?:\s*Center)?|EPC)\b/',
 		'<span class="ss-accent">$1</span>',
 		$html
 	);
@@ -110,10 +110,10 @@ function advay_success_story_from_post( $post, $fallback = array() ) {
 		'insight_lead'       => advay_get_acf( 'ss_insight_lead', isset( $fb['insight_lead'] ) ? $fb['insight_lead'] : '', $post_id ),
 		'insight_bold'       => advay_get_acf( 'ss_insight_bold', isset( $fb['insight_bold'] ) ? $fb['insight_bold'] : '', $post_id ),
 		'insight_tail'       => advay_get_acf( 'ss_insight_tail', isset( $fb['insight_tail'] ) ? $fb['insight_tail'] : '', $post_id ),
-		'quote'              => advay_get_acf( 'ss_quote', isset( $fb['quote'] ) ? $fb['quote'] : '', $post_id ),
-		'founder'            => advay_get_acf( 'ss_founder', isset( $fb['founder'] ) ? $fb['founder'] : '', $post_id ),
+		'quote'              => advay_elite_prep_spacing( advay_get_acf( 'ss_quote', isset( $fb['quote'] ) ? $fb['quote'] : '', $post_id ) ),
+		'founder'            => advay_correct_public_name( advay_get_acf( 'ss_founder', isset( $fb['founder'] ) ? $fb['founder'] : '', $post_id ) ),
 		'founder_role'       => advay_get_acf( 'ss_founder_role', isset( $fb['founder_role'] ) ? $fb['founder_role'] : '', $post_id ),
-		'founder_caption'    => advay_get_acf( 'ss_founder_caption', isset( $fb['founder_caption'] ) ? $fb['founder_caption'] : '', $post_id ),
+		'founder_caption'    => advay_correct_public_name( advay_get_acf( 'ss_founder_caption', isset( $fb['founder_caption'] ) ? $fb['founder_caption'] : '', $post_id ) ),
 		'results_summary'    => advay_get_acf( 'ss_results_summary', isset( $fb['results_summary'] ) ? $fb['results_summary'] : '', $post_id ),
 		'hero_image'         => advay_acf_image_url( advay_get_acf( 'ss_hero_image', null, $post_id ), $hero_fallback ),
 		'founder_image'      => advay_acf_image_url( advay_get_acf( 'ss_founder_image', null, $post_id ), $founder_fb ),
@@ -213,7 +213,7 @@ function advay_success_story_from_post( $post, $fallback = array() ) {
  */
 function advay_home_testimonial_slugs() {
 	return array(
-		'no-knife-body',
+		'docamax',
 		'ajayi-popcorn',
 		'daka-vitamins',
 	);
@@ -240,6 +240,17 @@ function advay_success_story_featured_slugs() {
  */
 function advay_success_story_card_image( $slug ) {
 	$slug = sanitize_key( $slug );
+
+	/* "Menu card image" box on the story wins over every built-in picture. */
+	if ( function_exists( 'advay_get_success_story_post' ) ) {
+		$card_post = advay_get_success_story_post( $slug );
+		if ( $card_post ) {
+			$card_acf = advay_acf_image_url( advay_get_acf( 'ss_card_image', null, $card_post->ID ), '', 'medium_large' );
+			if ( $card_acf ) {
+				return $card_acf;
+			}
+		}
+	}
 
 	$card_map = array(
 		'ajayi-popcorn'               => 'images/stories/ajayi-popcorn-card.png',
@@ -320,12 +331,39 @@ function advay_success_story_nav_cards() {
 function advay_home_testimonial_clips() {
 	$clips  = array();
 	$videos = array(
-		'no-knife-body' => advay_asset_uri( 'video/testimonials.mp4' ),
+		'docamax'       => advay_asset_uri( 'video/testimonials.mp4' ),
 		'ajayi-popcorn' => advay_asset_uri( 'video/testimonials2.mp4' ),
 		'daka-vitamins' => advay_asset_uri( 'video/testimonials3.mp4' ),
 	);
+	/* First-frame posters so the video area always shows an image on iOS,
+	   even when Low Power / Low Data mode blocks autoplay. */
+	$posters = array(
+		'docamax'       => advay_asset_uri( 'images/testimonial-poster-1.jpg' ),
+		'ajayi-popcorn' => advay_asset_uri( 'images/testimonial-poster-2.jpg' ),
+		'daka-vitamins' => advay_asset_uri( 'images/testimonial-poster-3.jpg' ),
+	);
+
+	$front = advay_acf_front_id();
 
 	foreach ( advay_home_testimonial_slugs() as $slug ) {
+		if ( 'docamax' === $slug ) {
+			/* Editable from ElitePrep Content ▸ Homepage ▸ Testimonial video 1.
+			   Empty fields keep the built-in defaults below. */
+			$dc_chip  = advay_get_acf( 'home_testi_docamax_chip', __( 'Docamax', 'advay-theme' ), $front );
+			$dc_quote = advay_get_acf( 'home_testi_docamax_quote', __( 'As a six-digit revenue seller, Elite Prep keeps our Amazon prep moving — compliant labels, fast turnarounds, no drama.', 'advay-theme' ), $front );
+			$dc_brand = advay_get_acf( 'home_testi_docamax_brand', __( 'Six-digit revenue seller', 'advay-theme' ), $front );
+			$clips[]  = array(
+				'slug'   => 'docamax',
+				'chip'   => $dc_chip,
+				'quote'  => '“' . advay_elite_prep_spacing( $dc_quote ) . '”',
+				'brand'  => $dc_brand,
+				'role'   => '',
+				'video'  => advay_media_url( 'home_testi_docamax_video', $videos['docamax'] ),
+				'poster' => advay_media_image( 'home_testi_docamax_poster', $posters['docamax'] ),
+			);
+			continue;
+		}
+
 		$story = advay_get_success_story( $slug );
 		$video = '';
 		if ( ! empty( $story['video'] ) ) {
@@ -340,13 +378,25 @@ function advay_home_testimonial_clips() {
 			$poster = $story['founder_image'];
 		} elseif ( ! empty( $story['hero_image'] ) ) {
 			$poster = $story['hero_image'];
+		} elseif ( isset( $posters[ $slug ] ) ) {
+			$poster = $posters[ $slug ];
 		}
+
+		/* Homepage testimonial overrides (edited from ElitePrep Content ▸
+		   Homepage ▸ Testimonial video 2/3). Empty fields fall back to the
+		   Success Story text so nothing breaks. */
+		$prefix    = 'home_testi_' . str_replace( '-', '_', $slug );
+		$chip      = advay_get_acf( $prefix . '_chip', $story['brand'], $front );
+		$raw_quote = advay_get_acf( $prefix . '_quote', $story['quote'], $front );
+		$brand     = advay_get_acf( $prefix . '_brand', $story['founder'], $front );
+		$video     = advay_media_url( $prefix . '_video', $video );
+		$poster    = advay_media_image( $prefix . '_poster', $poster );
 
 		$clips[] = array(
 			'slug'   => $slug,
-			'chip'   => $story['brand'],
-			'quote'  => '“' . $story['quote'] . '”',
-			'brand'  => $story['founder'],
+			'chip'   => $chip,
+			'quote'  => '“' . advay_elite_prep_spacing( $raw_quote ) . '”',
+			'brand'  => $brand,
 			'role'   => $story['founder_role'],
 			'video'  => $video,
 			'poster' => $poster,
@@ -551,10 +601,10 @@ function advay_success_stories_data() {
 			'insight_bold'       => __( 'supplement-ready partner', 'advay-theme' ),
 			'insight_tail'       => __( ' that understood product execution and marketplace requirements.', 'advay-theme' ),
 			'quote'              => __( 'Supplement prep has zero room for labeling errors. EPC\'s inspection and FNSKU process keeps our Amazon account clean and in stock.', 'advay-theme' ),
-			'founder'            => __( 'Devon Cross', 'advay-theme' ),
+			'founder'            => __( 'David Bennett', 'advay-theme' ),
 			'founder_role'       => __( 'Founder, Gainz & Airplanes', 'advay-theme' ),
 			'founder_image'      => advay_theme_image( 'images/founders/gainz-airplanes.jpg' ),
-			'founder_caption'    => __( 'Devon Cross, Founder', 'advay-theme' ),
+			'founder_caption'    => __( 'David Bennett, Founder', 'advay-theme' ),
 			'results_summary'    => __( 'Gainz & Airplanes launched with a scalable backend — without leasing space, hiring fulfillment staff, or building internal systems.', 'advay-theme' ),
 			'before'             => array(
 				__( 'A premium pre-workout concept built around a bold brand philosophy — but no operational infrastructure to scale it.', 'advay-theme' ),
@@ -634,12 +684,12 @@ function advay_success_stories_data() {
 			'insight_lead'       => __( 'They didn\'t need a traditional 3PL. They needed an ', 'advay-theme' ),
 			'insight_bold'       => __( 'end-to-end operating partner', 'advay-theme' ),
 			'insight_tail'       => __( ' from formulation through marketplace-ready fulfillment.', 'advay-theme' ),
-			'quote'              => __( 'Labeling and lot tracking used to slow every inbound. ElitePrep keeps our prep compliant and in stock.', 'advay-theme' ),
-			'founder'            => __( 'Brian McNeill', 'advay-theme' ),
+			'quote'              => __( 'Labeling and lot tracking used to slow every inbound. Elite Prep keeps our prep compliant and in stock.', 'advay-theme' ),
+			'founder'            => __( 'Brian McNeil', 'advay-theme' ),
 			'founder_role'       => __( 'Founder, Daka Vitamins', 'advay-theme' ),
 			'founder_image'      => advay_theme_image( 'images/founders/daka-vitamins.jpg' ),
 			'hero_image'         => advay_theme_image( 'images/founders/daka-vitamins.jpg' ),
-			'founder_caption'    => __( 'Brian McNeill, Founder', 'advay-theme' ),
+			'founder_caption'    => __( 'Brian McNeil, Founder', 'advay-theme' ),
 			'results_summary'    => __( 'Daka launched with a concept-to-customer model — no internal warehouse, no fragmented vendors, and one team coordinating the full chain.', 'advay-theme' ),
 			'before'             => array(
 				__( 'A mission to serve nutritional needs of Black consumers and underserved communities — without a commercially viable supply chain to launch.', 'advay-theme' ),

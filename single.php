@@ -19,7 +19,7 @@ get_header();
 		?>
 		<div class="container content-wrap blog-single-shell">
 			<nav class="blog-single-back" aria-label="<?php esc_attr_e( 'Blog', 'advay-theme' ); ?>">
-				<a href="<?php echo esc_url( advay_blog_url() ); ?>">&larr; <?php esc_html_e( 'All blogs', 'advay-theme' ); ?></a>
+				<a href="<?php echo esc_url( advay_blog_url() ); ?>">&larr; <?php echo esc_html( advay_label( 'label_all_blogs', __( 'All blogs', 'advay-theme' ) ) ); ?></a>
 			</nav>
 
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'blog-single' ); ?>>
